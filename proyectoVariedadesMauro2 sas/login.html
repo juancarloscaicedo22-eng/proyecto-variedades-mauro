@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAURO SAS - Iniciar Sesión</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #d32f2f;
+            --primary-dark: #b71c1c;
+            --secondary: #2c3e50;
+            --accent: #ffc107;
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            --glass-border: rgba(255, 255, 255, 0.4);
+            --shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background: #f0f2f5;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Elementos Decorativos Flotantes */
+        .floating-icon {
+            position: absolute;
+            color: rgba(211, 47, 47, 0.05);
+            font-size: 40px;
+            pointer-events: none;
+            z-index: 0;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-20px) rotate(10deg);
+            }
+        }
+
+        .main-container {
+            width: 95%;
+            max-width: 1000px;
+            height: auto;
+            min-height: 550px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            display: flex;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
+            position: relative;
+            z-index: 1;
+            animation: scaleUp 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes scaleUp {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* Columna Izquierda: Visual */
+        .visual-side {
+            flex: 1;
+            background: linear-gradient(135deg, #d32f2f 0%, #b71c1c 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .visual-side::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://www.transparenttextures.com/patterns/carbon-fibre.png');
+            opacity: 0.1;
+        }
+
+        .visual-side img {
+            width: 100%;
+            max-width: 320px;
+            filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.3));
+            animation: heroWork 3s ease-in-out infinite;
+            position: relative;
+            z-index: 2;
+            transform-origin: center bottom;
+        }
+
+        @keyframes heroWork {
+
+            0%,
+            100% {
+                transform: scale(1) rotate(0deg);
+            }
+
+            20% {
+                transform: scale(1.02) rotate(-3deg);
+            }
+
+            40% {
+                transform: scale(1) rotate(0deg);
+            }
+
+            60% {
+                transform: scale(1.03) rotate(-5deg);
+            }
+
+            80% {
+                transform: scale(1) rotate(0deg);
+            }
+        }
+
+        /* Chispas de Trabajo */
+        .sparks-container {
+            position: absolute;
+            top: 50%;
+            left: 55%;
+            transform: translate(-50%, -50%);
+            width: 100px;
+            height: 100px;
+            pointer-events: none;
+            z-index: 3;
+        }
+
+        .spark {
+            position: absolute;
+            background: #ffc107;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            opacity: 0;
+        }
+
+        @keyframes sparkShoot {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translate(var(--tx), var(--ty)) scale(0);
+                opacity: 0;
+            }
+        }
+
+        .visual-text {
+            margin-top: 30px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .visual-text h1 {
+            font-size: 38px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+
+        .visual-text p {
+            font-size: 14px;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        /* Columna Derecha: Formulario */
+        .form-side {
+            flex: 1.1;
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: white;
+        }
+
+        .form-header {
+            margin-bottom: 35px;
+        }
+
+        .form-header h2 {
+            font-size: 28px;
+            color: var(--secondary);
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .form-header p {
+            color: #777;
+            font-size: 14px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            color: #555;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .input-group i {
+            position: absolute;
+            left: 15px;
+            bottom: 14px;
+            color: #d32f2f;
+            font-size: 18px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 14px 15px 14px 45px;
+            border: 2px solid #f0f0f0;
+            border-radius: 12px;
+            font-size: 16px;
+            background: #fafafa;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .input-group input:focus {
+            border-color: var(--accent);
+            background: white;
+            outline: none;
+            box-shadow: 0 5px 15px rgba(255, 193, 7, 0.15);
+        }
+
+        .btn-ingresar {
+            width: 100%;
+            background: linear-gradient(135deg, #d32f2f 0%, #b71c1c 100%);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 10px 20px rgba(211, 47, 47, 0.2);
+            text-transform: uppercase;
+            margin-top: 10px;
+        }
+
+        .btn-ingresar:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(211, 47, 47, 0.3);
+            filter: brightness(1.1);
+        }
+
+        .btn-ingresar:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* Info Acceso */
+        .access-info {
+            margin-top: 30px;
+            padding: 15px;
+            background: #fff9e6;
+            border-radius: 12px;
+            border: 1px dashed #ffc107;
+            font-size: 12px;
+        }
+
+        .access-info h4 {
+            color: #d32f2f;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .access-info p {
+            color: #666;
+            margin: 3px 0;
+        }
+
+        .error-msg {
+            background-color: #ffebee;
+            color: #c62828;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 20px;
+            display: none;
+            font-size: 13px;
+            font-weight: 600;
+            border-left: 4px solid #c62828;
+            animation: shake 0.4s;
+        }
+
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            25% {
+                transform: translateX(-5px);
+            }
+
+            75% {
+                transform: translateX(5px);
+            }
+        }
+
+        /* Responsividad */
+        @media (max-width: 850px) {
+            .main-container {
+                flex-direction: column;
+                max-width: 450px;
+            }
+
+            .visual-side {
+                padding: 30px;
+            }
+
+            .form-side {
+                padding: 35px;
+            }
+
+            .visual-text h1 {
+                font-size: 28px;
+            }
+
+            .visual-side img {
+                max-width: 180px;
+            }
+        }
+    </style>
+    </style>
+
+    <!-- Scripts en orden correcto -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/constants.js"></script>
+</head>
+
+<body>
+    <!-- Iconos de fondo decorativos -->
+    <i class="fa-solid fa-screwdriver-wrench floating-icon" style="top: 10%; left: 5%;"></i>
+    <i class="fa-solid fa-hammer floating-icon" style="top: 20%; right: 10%; animation-delay: 1s;"></i>
+    <i class="fa-solid fa-nut-bolt floating-icon" style="bottom: 15%; left: 15%; animation-delay: 2s;"></i>
+    <i class="fa-solid fa-toolbox floating-icon" style="bottom: 25%; right: 5%; animation-delay: 3.5s;"></i>
+
+    <div class="main-container">
+        <!-- Visual Column -->
+        <div class="visual-side">
+            <div class="sparks-container" id="sparks"></div>
+            <img src="C:\Users\torre\.gemini\antigravity\brain\e75802d0-b3ff-4ed6-8edb-c18c9d9d2800\ferreteria_3d_illustration_1774128505724.png"
+                alt="Hardware Expert 3D">
+            <div class="visual-text">
+                <h1>MAURO</h1>
+                <p>FERRETERÍA Y VARIEDADES MAURO SAS</p>
+                <div
+                    style="margin-top:15px; font-weight: 800; color:var(--accent); font-size: 12px; letter-spacing: 2px;">
+                    SU MEJOR ALIADO
+                </div>
+            </div>
+        </div>
+
+        <!-- Form Column -->
+        <div class="form-side">
+            <div class="form-header">
+                <h2>¡Bienvenido!</h2>
+                <p>Ingrese sus credenciales para acceder al sistema operativo.</p>
+            </div>
+
+            <div class="input-group">
+                <label>Código de Usuario</label>
+                <i class="fa-solid fa-user-gear"></i>
+                <input type="text" id="codigo" placeholder="Ej: 999" value="999" autocomplete="off">
+            </div>
+
+            <div class="input-group">
+                <label>Contraseña</label>
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" id="password" placeholder="••••••••" value="Master123!">
+            </div>
+
+            <button class="btn-ingresar" id="btnIngresar" onclick="iniciarSesionHandler()">
+                ENTRAR AL SISTEMA
+            </button>
+
+            <div id="loading" class="loading" style="margin-top: 15px; text-align: center; display:none;">
+                <div class="spinner-border text-danger" role="status">
+                    <span class="visually-hidden">...</span>
+                </div>
+            </div>
+
+            <div id="errorMessage" class="error-msg"></div>
+
+            <div class="access-info">
+                <h4>🔑 ACCESOS RÁPIDOS (DEMO)</h4>
+                <p>👑 <strong>Master:</strong> 999 / Master123!</p>
+                <p>🚚 <strong>Conductor:</strong> 1001234567 / Cond4567!</p>
+                <small style="color: #888; display: block; margin-top: 5px;">* Asegúrese de haber creado el Conductor Demo en el panel Master.</small>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===========================================
+        // MANEJADOR DE INICIO DE SESIÓN
+        // ===========================================
+        async function iniciarSesionHandler() {
+            const codigo = document.getElementById('codigo').value.trim();
+            const password = document.getElementById('password').value;
+            const btn = document.getElementById('btnIngresar');
+            const loading = document.getElementById('loading');
+            const errorDiv = document.getElementById('errorMessage');
+
+            // Validar entrada
+            if (!codigo || !password) {
+                mostrarError('Código y contraseña son obligatorios');
+                return;
+            }
+
+            // Mostrar loading
+            btn.disabled = true;
+            btn.style.opacity = '0.7';
+            loading.style.display = 'block';
+            errorDiv.style.display = 'none';
+
+            try {
+                console.log('🔍 Intentando iniciar sesión con código:', codigo);
+
+                const resultado = await iniciarSesion(codigo, password);
+
+                if (resultado.exito) {
+                    console.log('✅ Login exitoso, rol:', resultado.usuario.rol);
+
+                    // Redirigir según el rol
+                    if (resultado.usuario.rol === 'empacador') {
+                        window.location.href = 'empacador.html';
+                    } else if (resultado.usuario.rol === 'conductor') {
+                        window.location.href = 'conductor.html';
+                    } else {
+                        window.location.href = 'master.html';
+                    }
+                } else {
+                    mostrarError(resultado.mensaje);
+                }
+
+            } catch (error) {
+                console.error('❌ Error en login:', error);
+                mostrarError('Error al conectar con el servidor');
+
+            } finally {
+                // Ocultar loading
+                btn.disabled = false;
+                btn.style.opacity = '1';
+                loading.style.display = 'none';
+            }
+        }
+
+        function mostrarError(mensaje) {
+            const errorDiv = document.getElementById('errorMessage');
+            errorDiv.innerHTML = `❌ ${mensaje}`;
+            errorDiv.style.display = 'block';
+
+            // Auto-ocultar después de 3 segundos
+            setTimeout(() => {
+                errorDiv.style.display = 'none';
+            }, 3000);
+        }
+
+        // ===========================================
+        // EVENTOS
+        // ===========================================
+        document.addEventListener('DOMContentLoaded', () => {
+            // Verificar conexión a Supabase
+            if (typeof verificarConexionSupabase === 'function') {
+                verificarConexionSupabase().then(conectado => {
+                    if (!conectado) {
+                        console.warn('⚠️ No se pudo conectar a Supabase');
+                    }
+                });
+            }
+
+            // Enfocar campo de código
+            document.getElementById('codigo').focus();
+        });
+
+        // Enter para enviar
+        document.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                iniciarSesionHandler();
+            }
+        });
+
+        // Limpiar mensaje de error al escribir
+        document.getElementById('codigo').addEventListener('input', () => {
+            document.getElementById('errorMessage').style.display = 'none';
+        });
+
+        document.getElementById('password').addEventListener('input', () => {
+            document.getElementById('errorMessage').style.display = 'none';
+        });
+        function crearChispa() {
+            const container = document.getElementById('sparks');
+            if (!container) return;
+            const spark = document.createElement('div');
+            spark.className = 'spark';
+            // Direcciones aleatorias
+            const tx = (Math.random() - 0.5) * 100 + 'px';
+            const ty = (Math.random() - 0.5) * 100 + 'px';
+            spark.style.setProperty('--tx', tx);
+            spark.style.setProperty('--ty', ty);
+            spark.style.left = '50%';
+            spark.style.top = '50%';
+            spark.style.animation = `sparkShoot 0.6s ease-out forwards`;
+            container.appendChild(spark);
+            setTimeout(() => spark.remove(), 600);
+        }
+
+        // Emitir chispas en sincronía con la animación de trabajo
+        setInterval(() => {
+            if (Math.random() > 0.4) {
+                crearChispa();
+                setTimeout(crearChispa, 100);
+                setTimeout(crearChispa, 200);
+            }
+        }, 1500);
+    </script>
+</body>
+
+</html>

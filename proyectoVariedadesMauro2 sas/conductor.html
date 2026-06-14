@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAURO SAS - Módulo Conductor</title>
+    
+    <!-- Librerías -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/signature_pad@4.1.7/dist/signature_pad.umd.min.js"></script>
+    
+    <!-- Configuración -->
+    <script src="js/supabase-config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/utils.js"></script>
+
+    <style>
+        :root {
+            --primary: #d32f2f;
+            --primary-dark: #b71c1c;
+            --secondary: #2c3e50;
+            --accent: #ffc107;
+            --success: #2e7d32;
+            --danger: #c62828;
+            --bg-light: #f8f9fa;
+            --card-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: #333;
+            padding-bottom: 30px;
+        }
+
+        /* Header */
+        header {
+            background: #222;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            border-bottom: 3px solid var(--primary);
+        }
+
+        .driver-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .driver-name {
+            font-weight: 800;
+            font-size: 14px;
+            color: var(--accent);
+            text-transform: uppercase;
+        }
+
+        .current-date {
+            font-size: 11px;
+            opacity: 0.8;
+        }
+
+        .btn-logout {
+            background: transparent;
+            color: white;
+            border: 1px solid rgba(255,255,255,0.3);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px;
+        }
+
+        /* Sección de Rutas */
+        .section-header {
+            margin: 15px 0 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-header h2 {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--secondary);
+        }
+
+        .route-card {
+            background: white;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 20px;
+            box-shadow: var(--card-shadow);
+            border-left: 5px solid var(--primary);
+        }
+
+        .route-title {
+            font-weight: 800;
+            font-size: 16px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .route-badge {
+            font-size: 10px;
+            padding: 3px 8px;
+            border-radius: 10px;
+            color: white;
+            background: var(--primary);
+        }
+
+        .progress-container {
+            margin-top: 15px;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: #eee;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 5px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--success);
+            width: 0%;
+            transition: width 0.5s;
+        }
+
+        .progress-text {
+            font-size: 11px;
+            color: #666;
+            font-weight: 600;
+        }
+
+        /* Lista de Clientes */
+        .client-list {
+            margin-top: 10px;
+        }
+
+        .client-card {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 12px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid #eee;
+        }
+
+        .client-card.processed {
+            opacity: 0.7;
+            background: #f1f8e9;
+        }
+
+        .client-name {
+            font-weight: 800;
+            font-size: 14px;
+            margin-bottom: 5px;
+            color: var(--secondary);
+        }
+
+        .client-info {
+            font-size: 12px;
+            color: #555;
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 2px 6px;
+            background: #f1f1f1;
+            border-radius: 4px;
+            font-weight: 600;
+            margin-right: 5px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            flex: 1;
+            border: none;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            transition: all 0.2s;
+        }
+
+        .btn-success { background: var(--success); color: white; }
+        .btn-danger { background: var(--danger); color: white; }
+        .btn-secondary { background: #607d8b; color: white; }
+
+        .btn:active { transform: scale(0.95); }
+
+        /* Modals */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 200;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 15px;
+            max-width: 500px;
+            margin: 40px auto;
+            padding: 20px;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-header {
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        /* Signature Pad */
+        .signature-wrapper {
+            border: 2px dashed #ccc;
+            border-radius: 8px;
+            background: #fff;
+            margin: 10px 0;
+            position: relative;
+        }
+
+        canvas {
+            width: 100%;
+            height: 200px;
+            touch-action: none;
+        }
+
+        /* Novedades List */
+        .novedad-option {
+            padding: 12px;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .novedad-option.selected {
+            background: #fff3e0;
+            border-color: var(--accent);
+            color: #e65100;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 50px 20px;
+            color: #999;
+        }
+
+        .empty-state i { font-size: 40px; }
+
+        [v-cloak] { display: none; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="driver-info">
+            <span class="driver-name" id="userName">Cargando...</span>
+            <span class="current-date" id="currentDate"></span>
+        </div>
+        <button class="btn-logout" onclick="cerrarSesion()">SALIR</button>
+    </header>
+
+    <div class="container">
+        <!-- Vista de Rutas Asignadas -->
+        <div id="viewRoutes">
+            <div class="section-header">
+                <h2>🗺️ MIS RUTAS</h2>
+            </div>
+            <div id="routesList">
+                <div class="empty-state">Buscando rutas asignadas...</div>
+            </div>
+        </div>
+
+        <!-- Vista Detalle de Ruta -->
+        <div id="viewDetail" style="display:none;">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:15px; flex-wrap:wrap; gap:10px;">
+                <div style="display:flex; align-items:center; gap:10px;">
+                    <button class="btn btn-secondary" style="padding:8px 15px;" onclick="showRoutes()">⬅️ VOLVER</button>
+                    <h2 id="routeTitle" style="font-size:18px; margin:0;">Ruta: Jamundí</h2>
+                </div>
+                <div id="routeProgressText" style="font-size:12px; font-weight:800; color:var(--primary); background:white; padding:5px 12px; border-radius:15px; border:1px solid #ddd;">
+                    Progreso: 0/0
+                </div>
+            </div>
+            
+            <div class="progress-bar" style="margin-bottom:20px; height:12px; border-radius:6px;">
+                <div id="routeProgressFill" class="progress-fill"></div>
+            </div>
+
+            <div id="contenedorTablaConductor" style="overflow-x: auto; background: white; border-radius: 12px; box-shadow: var(--card-shadow); border: 1px solid #eee;">
+                <!-- Tabla dinámica espejo del master -->
+            </div>
+            
+            <button id="btnCompleteRoute" class="btn btn-success" 
+                    style="width:100%; padding:18px; margin-top:30px; display:none; font-size:15px; border-radius:12px; box-shadow: 0 4px 15px rgba(46,125,50,0.3);" 
+                    onclick="completeRoute()">
+                🏁 FINALIZAR RUTA Y GENERAR HISTORIAL
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal Entrega Exitosa -->
+    <div id="modalSuccess" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>✍️ CONFIRMAR ENTREGA</h3>
+                <p id="successClientName" style="font-weight:700; color:var(--success);"></p>
+            </div>
+            
+            <div style="margin-bottom:15px;">
+                <label style="font-size:11px; font-weight:700; color:#666;">FIRMA DEL CLIENTE:</label>
+                <div class="signature-wrapper">
+                    <canvas id="signatureCanvas"></canvas>
+                </div>
+                <button class="btn-secondary" style="width:100%; padding:5px; font-size:10px;" onclick="signaturePad.clear()">LIMPIAR FIRMA</button>
+            </div>
+
+            <div style="margin-bottom:15px;">
+                <label style="font-size:11px; font-weight:700; color:#666;">RECIBE (NOMBRE COMPLETO):</label>
+                <input type="text" id="receivedBy" style="width:100%; padding:10px; border-radius:8px; border:1px solid #ddd; font-weight:600;">
+            </div>
+
+            <div style="margin-bottom:15px;">
+                <label style="font-size:11px; font-weight:700; color:#666;">OBSERVACIONES (OPCIONAL):</label>
+                <textarea id="observations" style="width:100%; height:60px; padding:10px; border-radius:8px; border:1px solid #ddd;"></textarea>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn btn-secondary" onclick="closeModals()">CANCELAR</button>
+                <button class="btn btn-success" onclick="saveDelivery('entregado')">✅ CONFIRMAR</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Novedad -->
+    <div id="modalNovedad" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>📋 REPORTAR NOVEDAD</h3>
+                <p id="novedadClientName" style="font-weight:700; color:var(--danger);"></p>
+            </div>
+
+            <div id="novedadesOptions" style="max-height:300px; overflow-y:auto; margin-bottom:15px;">
+                <!-- Opciones cargadas dinámicamente -->
+            </div>
+
+            <div id="novedadManualSection" style="display:none; margin-bottom:15px;">
+                <label style="font-size:11px; font-weight:700; color:#666;">ESPECIFIQUE LA NOVEDAD:</label>
+                <textarea id="novedadManual" style="width:100%; height:60px; padding:10px; border-radius:8px; border:1px solid #ddd;"></textarea>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn btn-secondary" onclick="closeModals()">CANCELAR</button>
+                <button class="btn btn-danger" onclick="saveDelivery('no_entregado')">❌ REGISTRAR</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let usuarioActual = null;
+        let activeRoute = null;
+        let availableNovedades = [];
+        let selectedNovedadId = null;
+        let signaturePad = null;
+        let deliveriesMap = new Map(); // Para rastrear entregas locales antes de finalizar
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                // 1. Verificar acceso
+                usuarioActual = await verificarAcceso(['conductor', 'master', 'admin']);
+                if (!usuarioActual) return;
+                
+                document.getElementById('userName').textContent = usuarioActual.nombre;
+                document.getElementById('currentDate').textContent = new Date().toLocaleDateString('es-CO', { 
+                    weekday: 'long', day: 'numeric', month: 'long' 
+                });
+
+                // 2. Inicializar Firma
+                const canvas = document.getElementById('signatureCanvas');
+                signaturePad = new SignaturePad(canvas);
+                
+                // Ajustar canvas al tamaño real del contenedor
+                const resizeCanvas = () => {
+                    const ratio = Math.max(window.devicePixelRatio || 1, 1);
+                    canvas.width = canvas.offsetWidth * ratio;
+                    canvas.height = canvas.offsetHeight * ratio;
+                    canvas.getContext("2d").scale(ratio, ratio);
+                    signaturePad.clear();
+                };
+                window.addEventListener('resize', resizeCanvas);
+                setTimeout(resizeCanvas, 200);
+
+                // 3. Cargar datos
+                await cargarNovedades();
+                await cargarRutas();
+
+            } catch (err) {
+                console.error('Error init:', err);
+                alert('No se pudo verificar la sesión.');
+            }
+        });
+
+        async function cargarNovedades() {
+            const { data } = await supabaseClient.from('opciones_novedad').select('*').eq('activo', true).order('orden');
+            availableNovedades = data || [];
+        }
+
+        async function cargarRutas() {
+            try {
+                let query = supabaseClient.from('rutas_asignadas')
+                    .select(`
+                        *,
+                        conductor:conductor_id (nombre),
+                        entregas:entregas_detalle (id, estado_entrega)
+                    `)
+                    .eq('estado', 'EN PROGRESO')
+                    .order('created_at', { ascending: false });
+                
+                if (usuarioActual.rol === 'conductor') {
+                    // Buscar ID del conductor vinculado al usuario
+                    const { data: cond } = await supabaseClient
+                        .from('conductores')
+                        .select('id')
+                        .eq('identificacion', usuarioActual.codigo)
+                        .single();
+                    
+                    if (cond) {
+                        query = query.eq('conductor_id', cond.id);
+                    } else {
+                        console.warn('No se encontró perfil de conductor para este usuario.');
+                        const list = document.getElementById('routesList');
+                        list.innerHTML = '<div class="empty-state">⚠️ Su usuario no tiene un perfil de conductor vinculado.</div>';
+                        return;
+                    }
+                }
+
+                const { data: rutas, error } = await query;
+                if (error) throw error;
+
+                renderizarRutas(rutas || []);
+            } catch (err) {
+                console.error('Error rutas:', err);
+            }
+        }
+
+        function renderizarRutas(rutas) {
+            const list = document.getElementById('routesList');
+            if (rutas.length === 0) {
+                list.innerHTML = '<div class="empty-state">📭 No tienes rutas activas asignadas.</div>';
+                return;
+            }
+
+            list.innerHTML = rutas.map(r => `
+                <div class="route-card" onclick="openRoute(${r.id})">
+                    <div class="route-title">
+                        <span>🚛 ${r.ruta_nombre}</span>
+                        <span class="route-badge">${r.estado}</span>
+                    </div>
+                    <div style="font-size:12px; color:#666; margin-top:5px;">
+                        📅 Asignada: ${new Date(r.created_at).toLocaleString()}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function openRoute(routeId) {
+            try {
+                const { data, error } = await supabaseClient
+                    .from('rutas_asignadas')
+                    .select(`
+                        *,
+                        conductores (nombre, foto_url),
+                        entregas_detalle (*)
+                    `)
+                    .eq('id', routeId)
+                    .single();
+
+                if (error) throw error;
+
+                activeRoute = data;
+                
+                deliveriesMap.clear();
+                data.entregas_detalle?.forEach(e => deliveriesMap.set(e.cliente_nombre, e));
+
+                renderizarDetalleRuta();
+                
+                document.getElementById('viewRoutes').style.display = 'none';
+                document.getElementById('viewDetail').style.display = 'block';
+                document.getElementById('routeTitle').innerText = data.ruta_nombre;
+            } catch (err) {
+                console.error(err);
+                alert('Error al abrir la ruta: ' + err.message);
+            }
+        }
+
+        function showRoutes() {
+            document.getElementById('viewDetail').style.display = 'none';
+            document.getElementById('viewRoutes').style.display = 'block';
+            cargarRutas();
+        }
+
+        // FIX: Reemplazo completo de la función según instrucciones
+        function renderizarDetalleRuta() {
+            const contenedor = document.getElementById('contenedorTablaConductor');
+            const clientes = activeRoute.historial_salida?.clientes || [];
+            
+            const processedCount = Array.from(deliveriesMap.values()).filter(e => e.estado_entrega && e.estado_entrega !== 'PENDIENTE').length;
+            const progress = (processedCount / clientes.length) * 100;
+            
+            document.getElementById('routeProgressFill').style.width = `${progress}%`;
+            document.getElementById('routeProgressText').textContent = `Progreso: ${processedCount}/${clientes.length}`;
+            document.getElementById('btnCompleteRoute').style.display = (processedCount === clientes.length) ? 'block' : 'none';
+
+            let html = `
+                <div style="overflow-x: auto; -webkit-overflow-scrolling: touch; width: 100%;">
+                <table style="width:100%; min-width:800px; border-collapse:collapse; font-size:12px;">
+                    <thead>
+                        <tr style="background:#f8f9fa; border-bottom:2px solid #eee;">
+                            <th style="padding:12px; text-align:left; min-width:180px;">CLIENTE / FACTURAS</th>
+                            <th style="padding:12px 6px;">CAJA</th>
+                            <th style="padding:12px 6px;">BOLSA</th>
+                            <th style="padding:12px 6px;">ESTOPA</th>
+                            <th style="padding:12px 6px;">LIO</th>
+                            <th style="padding:12px 6px;">MANG</th>
+                            <th style="padding:12px 6px;">TUBO</th>
+                            <th style="padding:12px 6px;">BUGGY</th>
+                            <th style="padding:12px 6px;">OTRO</th>
+                            <th style="padding:12px 6px; text-align:center;">TOTAL</th>
+                            <th style="padding:12px 10px; text-align:left; min-width:200px;">DETALLE</th>
+                            <th style="padding:12px 10px; text-align:center;">ESTADO</th>
+                            <th style="padding:12px 10px; text-align:center;">ACCIÓN</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+
+            clientes.forEach(c => {
+                const entrega = deliveriesMap.get(c.nombre);
+                const isProcessed = entrega && entrega.estado_entrega !== 'PENDIENTE';
+                const totalP = (c.total_caja || 0) + (c.total_bolsa || 0) + (c.total_estopa || 0) + (c.total_lio || 0) + (c.total_mang || 0) + (c.total_tubo || 0) + (c.total_buggy || 0) + (c.total_otro || 0);
+                
+                html += `
+                    <tr style="border-bottom:1px solid #eee; background:${isProcessed ? '#f1f8e9' : 'white'}">
+                        <td style="padding:12px;">
+                            <div style="font-weight:800; color:#2c3e50; font-size:14px;">${escapeHtml(c.nombre)}</div>
+                            <div style="font-size:10px; color:#666; margin-top:4px;">
+                                📄 ${(c.facturas || []).join(', ')}
+                            </div>
+                        </td>
+                        <td style="text-align:center; font-weight:700; color:#d32f2f;">${c.total_caja || 0}</td>
+                        <td style="text-align:center; font-weight:700; color:#d32f2f;">${c.total_bolsa || 0}</td>
+                        <td style="text-align:center; font-weight:700; color:#d32f2f;">${c.total_estopa || 0}</td>
+                        <td style="text-align:center; font-weight:700; color:#d32f2f;">${c.total_lio || 0}</td>
+                        <td style="text-align:center; font-weight:700; color:#d32f2f;">${c.total_mang || 0}</td>
+                        <td style="text-align:center; font-weight:700; color:#d32f2f;">${c.total_tubo || 0}</td>
+                        <td style="text-align:center; font-weight:700; color:#d32f2f;">${c.total_buggy || 0}</td>
+                        <td style="text-align:center; font-weight:700; color:#d32f2f;">${c.total_otro || 0}</td>
+                        <td style="text-align:center; font-weight:800; font-size:15px; color:#d32f2f; background:#fff5f5;">${totalP}</td>
+                        <td style="text-align:left; min-width:200px; vertical-align: top; padding: 10px;">
+                            ${renderDetalleProductos(c.detalles)}
+                        </td>
+                        <td style="text-align:center; vertical-align: middle;">
+                            ${isProcessed ? 
+                                `<span style="background:${entrega.estado_entrega === 'ENTREGADO' ? '#2e7d32' : '#c62828'}; color:white; padding:4px 8px; border-radius:10px; font-weight:800; font-size:10px;">
+                                    ${entrega.estado_entrega}
+                                </span>` : 
+                                `<span style="color:#999; font-weight:600; font-size:10px;">PENDIENTE</span>`
+                            }
+                        </td>
+                        <td style="padding:10px; text-align:center;">
+                            ${!isProcessed ? `
+                                <div style="display:flex; gap:5px; justify-content:center; flex-wrap:wrap;">
+                                    <button class="btn btn-success" style="padding:8px 12px; font-size:11px;" onclick="openSuccessModal('${escapeHtml(c.nombre).replace(/'/g, "\\'")}')">✅ OK</button>
+                                    <button class="btn btn-danger" style="padding:8px 12px; font-size:11px;" onclick="openNovedadModal('${escapeHtml(c.nombre).replace(/'/g, "\\'")}')">❌ NO</button>
+                                </div>
+                            ` : `
+                                <button class="btn btn-secondary" style="padding:5px 10px; font-size:9px;" onclick="verDetalleLocal('${escapeHtml(c.nombre).replace(/'/g, "\\'")}')">👁️ VER</button>
+                            `}
+                        </td>
+                    </tr>
+                `;
+            });
+
+            html += `</tbody></table></div>`;
+            contenedor.innerHTML = html;
+        }
+
+        // === NUEVO CÓDIGO ===
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str.replace(/[&<>]/g, function(m) {
+                if (m === '&') return '&amp;';
+                if (m === '<') return '&lt;';
+                if (m === '>') return '&gt;';
+                return m;
+            });
+        }
+
+        function renderDetalleProductos(detalles) {
+            if (!detalles || detalles.length === 0) return '<div style="color:#999; text-align:center;">Sin detalle</div>';
+            
+            let todosLosItems = [];
+            detalles.forEach(detalle => {
+                if (detalle) {
+                    const items = detalle.split(',').map(i => i.trim()).filter(i => i);
+                    todosLosItems.push(...items);
+                }
+            });
+
+            const mapaAgrupado = new Map();
+            todosLosItems.forEach(item => {
+                const match = item.match(/^(\d+)\s+(.+)$/);
+                if (match) {
+                    const cantidad = parseInt(match[1], 10);
+                    const descripcion = match[2].trim();
+                    const key = descripcion.toUpperCase().replace(/\s+/g, ' ').trim();
+                    if (mapaAgrupado.has(key)) {
+                        mapaAgrupado.get(key).cantidad += cantidad;
+                    } else {
+                        mapaAgrupado.set(key, { cantidad, descripcion });
+                    }
+                }
+            });
+
+            if (mapaAgrupado.size === 0) return '<div style="color:#999; text-align:center;">Sin detalle</div>';
+
+            let htmlList = '<div style="text-align:left; max-height:120px; overflow-y:auto;">';
+            const itemsFinales = Array.from(mapaAgrupado.entries())
+                .map(([key, valor]) => `${valor.cantidad} ${valor.descripcion}`)
+                .sort((a, b) => a.localeCompare(b));
+
+            itemsFinales.forEach(item => {
+                htmlList += `<div style="padding:4px 0; font-size:11px; border-bottom:1px dashed #eee;">✓ ${item}</div>`;
+            });
+            htmlList += '</div>';
+            return htmlList;
+        }
+        // ====================
+
+
+        function verDetalleLocal(cliente) {
+            const e = deliveriesMap.get(cliente);
+            if(!e) return;
+            alert(`Estado: ${e.estado_entrega}\nRecibe: ${e.entregado_a || 'N/A'}\nObs: ${e.observaciones || 'Ninguna'}\nNovedad: ${e.novedad || 'Ninguna'}`);
+        }
+
+        // --- Modals Logic ---
+        function openSuccessModal(cliente) {
+            document.getElementById('successClientName').textContent = cliente;
+            document.getElementById('receivedBy').value = cliente;
+            document.getElementById('modalSuccess').style.display = 'block';
+            signaturePad.clear();
+        }
+
+        function openNovedadModal(cliente) {
+            document.getElementById('novedadClientName').textContent = cliente;
+            renderizarOpcionesNovedad();
+            document.getElementById('modalNovedad').style.display = 'block';
+        }
+
+        function renderizarOpcionesNovedad() {
+            const container = document.getElementById('novedadesOptions');
+            container.innerHTML = availableNovedades.map(nov => `
+                <div class="novedad-option ${selectedNovedadId === nov.id ? 'selected' : ''}" 
+                     onclick="selectNovedad(${nov.id}, '${nov.descripcion}')">
+                    ${nov.descripcion}
+                </div>
+            `).join('');
+        }
+
+        function selectNovedad(id, nombre) {
+            selectedNovedadId = id;
+            document.getElementById('novedadManualSection').style.display = (nombre === 'Otro') ? 'block' : 'none';
+            renderizarOpcionesNovedad();
+        }
+
+        async function saveDelivery(tipo) {
+            const clienteNombre = (tipo === 'entregado') ? 
+                document.getElementById('successClientName').textContent : 
+                document.getElementById('novedadClientName').textContent;
+            
+            const clienteSalida = activeRoute.historial_salida.clientes.find(c => c.nombre === clienteNombre);
+            const estadoFinal = (tipo === 'entregado') ? 'ENTREGADO' : 'NO ENTREGADO';
+
+            let data = {
+                ruta_asignada_id: activeRoute.id,
+                cliente_nombre: clienteNombre,
+                facturas: clienteSalida.facturas,
+                estado_entrega: estadoFinal,
+                fecha_entrega: new Date().toISOString()
+            };
+
+            if (tipo === 'entregado') {
+                if (signaturePad.isEmpty()) { alert('⚠️ Capture la firma'); return; }
+                data.firma_url = signaturePad.toDataURL();
+                data.entregado_a = document.getElementById('receivedBy').value || 'S/N';
+                data.observaciones = document.getElementById('observations').value;
+                data.novedad = 'Sin novedad';
+            } else {
+                if (!selectedNovedadId) { alert('⚠️ Seleccione un motivo'); return; }
+                const nov = availableNovedades.find(n => n.id === selectedNovedadId);
+                data.novedad = nov.descripcion === 'Otro' ? document.getElementById('novedadManual').value : nov.descripcion;
+                data.entregado_a = 'S/N';
+            }
+
+            try {
+                const { error } = await supabaseClient
+                    .from('entregas_detalle')
+                    .update(data)
+                    .eq('ruta_asignada_id', activeRoute.id)
+                    .eq('cliente_nombre', clienteNombre);
+
+                if (error) throw error;
+                
+                deliveriesMap.set(clienteNombre, data);
+                renderizarDetalleRuta();
+                closeModals();
+            } catch (err) {
+                console.error(err);
+                alert('Error al guardar: ' + err.message);
+            }
+        }
+
+        function closeModals() {
+            document.querySelectorAll('.modal').forEach(m => m.style.display = 'none');
+            selectedNovedadId = null;
+            document.getElementById('novedadManual').value = '';
+            document.getElementById('observations').value = '';
+        }
+
+        async function completeRoute() {
+            if (!activeRoute) return;
+            if (!confirm('🏁 ¿Deseas finalizar esta ruta y generar el historial de llegada?\nNo se podrán realizar más cambios.')) return;
+
+            try {
+                // 1. Generar historial de llegada comparativo
+                const historialSalida = activeRoute.historial_salida;
+                const clientesLlegada = historialSalida.clientes.map(cS => {
+                    const entrega = deliveriesMap.get(cS.nombre);
+                    return {
+                        ...cS,
+                        entregado: entrega?.estado_entrega === 'ENTREGADO',
+                        estado_final: entrega?.estado_entrega || 'PENDIENTE',
+                        novedad: entrega?.novedad || '',
+                        recibe: entrega?.entregado_a || '',
+                        fecha_hora: entrega?.fecha_entrega || null,
+                        firma: entrega?.firma_url || null
+                    };
+                });
+
+                const historialLlegada = {
+                    ruta_nombre: activeRoute.ruta_nombre,
+                    conductor_id: activeRoute.conductor_id,
+                    fecha_llegada: new Date().toISOString(),
+                    clientes: clientesLlegada,
+                    resumen: {
+                        total_clientes: historialSalida.clientes.length,
+                        entregados: clientesLlegada.filter(c => c.entregado).length,
+                        con_novedad: clientesLlegada.filter(c => c.estado_final === 'NO ENTREGADO').length,
+                        eficiencia: Math.round((clientesLlegada.filter(c => c.entregado).length / historialSalida.clientes.length) * 100)
+                    }
+                };
+
+                // 2. Actualizar Supabase
+                const { error } = await supabaseClient
+                    .from('rutas_asignadas')
+                    .update({
+                        estado: 'COMPLETADO',
+                        historial_llegada: historialLlegada,
+                        fecha_historial_llegada: new Date().toISOString()
+                    })
+                    .eq('id', activeRoute.id);
+
+                if (error) throw error;
+
+                alert('✅ Ruta finalizada con éxito. Historial generado.');
+                showRoutes();
+
+            } catch (err) {
+                console.error('Error al finalizar ruta:', err);
+                alert('Ocurrió un error al finalizar: ' + err.message);
+            }
+        }
+    </script>
+</body>
+</html>

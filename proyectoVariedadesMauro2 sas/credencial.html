@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAURO SAS - Credencial de Empleado</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800;900&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/utils.js"></script>
+
+    <style>
+        :root {
+            --azul-oscuro: #0a2342;
+            --azul-medio: #1a3a6c;
+            --azul-claro: #2c5aa0;
+            --rojo: #d32f2f;
+            --rojo-oscuro: #b71c1c;
+            --dorado: #c8a96e;
+            --dorado-claro: #e8c98e;
+            --gris-bg: #e8ebf0;
+            --blanco: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--gris-bg);
+            font-family: 'Outfit', sans-serif;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* ============================================ */
+        /* PANEL DE CONTROL */
+        /* ============================================ */
+        .panel-control {
+            background: white;
+            border-radius: 16px;
+            padding: 24px 30px;
+            margin-bottom: 28px;
+            box-shadow: 0 4px 20px rgba(10,35,66,0.1);
+            border-top: 4px solid var(--azul-oscuro);
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .panel-titulo {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .panel-icono {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--azul-oscuro), var(--azul-claro));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 22px;
+        }
+
+        .panel-titulo h1 {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--azul-oscuro);
+            line-height: 1.1;
+        }
+
+        .panel-titulo span {
+            font-size: 13px;
+            color: #7f8c8d;
+            font-weight: 400;
+        }
+
+        .btn-salir {
+            background: var(--rojo);
+            color: white;
+            border: none;
+            padding: 9px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 13px;
+            font-family: 'Outfit', sans-serif;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-salir:hover {
+            background: var(--rojo-oscuro);
+            transform: translateY(-1px);
+        }
+
+        /* Controles de filtro y selección */
+        .controles-fila {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filtro-tipo {
+            display: flex;
+            background: #f0f3f8;
+            border-radius: 10px;
+            padding: 4px;
+            gap: 4px;
+        }
+
+        .filtro-btn {
+            padding: 7px 14px;
+            border: none;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 700;
+            font-family: 'Outfit', sans-serif;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: transparent;
+            color: #7f8c8d;
+        }
+
+        .filtro-btn.activo {
+            background: var(--azul-oscuro);
+            color: white;
+            box-shadow: 0 3px 10px rgba(10,35,66,0.25);
+        }
+
+        .select-empleado {
+            flex: 1;
+            min-width: 260px;
+            padding: 10px 16px;
+            border: 2px solid #e0e6ef;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            font-family: 'Outfit', sans-serif;
+            color: var(--azul-oscuro);
+            background: white;
+            cursor: pointer;
+            transition: all 0.2s;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%230a2342' stroke-width='2'%3E%3Cpolyline points='6,9 12,15 18,9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+            padding-right: 40px;
+        }
+
+        .select-empleado:focus {
+            border-color: var(--azul-claro);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(44,90,160,0.12);
+        }
+
+        .btn-accion {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 13px;
+            font-family: 'Outfit', sans-serif;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .btn-agregar {
+            background: linear-gradient(135deg, var(--azul-oscuro), var(--azul-medio));
+            color: white;
+            box-shadow: 0 4px 14px rgba(10,35,66,0.25);
+        }
+
+        .btn-agregar:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 20px rgba(10,35,66,0.35);
+        }
+
+        .btn-limpiar {
+            background: #f0f3f8;
+            color: #7f8c8d;
+            border: 1px solid #dde3ee;
+        }
+
+        .btn-limpiar:hover {
+            background: #e0e6ef;
+            color: var(--azul-oscuro);
+        }
+
+        .btn-imprimir {
+            background: linear-gradient(135deg, #27ae60, #1e8449);
+            color: white;
+            box-shadow: 0 4px 14px rgba(39,174,96,0.25);
+        }
+
+        .btn-imprimir:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 20px rgba(39,174,96,0.35);
+        }
+
+        .info-badge {
+            background: #e8f0fe;
+            color: var(--azul-medio);
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            border: 1px solid #c5d4f8;
+            display: none;
+        }
+
+        /* ============================================ */
+        /* GRID DE CREDENCIALES */
+        /* ============================================ */
+        .grid-credenciales {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(359px, 380px));
+            gap: 24px;
+            margin-bottom: 30px;
+            justify-content: center;
+        }
+
+        .placeholder-vacio {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 80px 20px;
+            color: #b0bec5;
+        }
+
+        .placeholder-vacio i {
+            font-size: 56px;
+            display: block;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+
+        .placeholder-vacio p {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        /* ============================================ */
+        /* CARNÉ / ID CARD - DISEÑO OFICIAL */
+        /* ============================================ */
+        .carnet-wrapper {
+            position: relative;
+            filter: drop-shadow(0 20px 40px rgba(10,35,66,0.2));
+            transition: transform 0.3s ease, filter 0.3s ease;
+        }
+
+        .carnet-wrapper:hover {
+            transform: translateY(-6px);
+            filter: drop-shadow(0 30px 50px rgba(10,35,66,0.28));
+        }
+
+        .carnet {
+            width: 359px;
+            height: 246px;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* BANDA SUPERIOR AZUL (identidad institucional) */
+        .carnet-banda-top {
+            background: linear-gradient(90deg, #b71c1c 0%, #d32f2f 60%, #e53935 100%);
+            padding: 6px 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .carnet-banda-top::after {
+            content: '';
+            position: absolute;
+            top: 0; right: 0; bottom: 0;
+            width: 120px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.06));
+        }
+
+        .banda-top-izq {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .banda-top-izq .titulo-carnet {
+            font-size: 7px;
+            font-weight: 900;
+            color: var(--dorado-claro);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-family: 'Roboto Condensed', sans-serif;
+        }
+
+        .banda-top-izq .subtitulo-carnet {
+            font-size: 5.5px;
+            color: rgba(255,255,255,0.7);
+            letter-spacing: 1px;
+            font-weight: 400;
+            margin-top: 1px;
+        }
+
+        .banda-top-der {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+
+        .logo-empresa {
+            font-size: 14px;
+            font-weight: 900;
+            color: white;
+            letter-spacing: -0.5px;
+            font-family: 'Roboto Condensed', sans-serif;
+            line-height: 1;
+        }
+
+        .logo-empresa span {
+            color: var(--dorado-claro);
+        }
+
+        .logo-sub {
+            font-size: 5px;
+            color: rgba(255,255,255,0.6);
+            letter-spacing: 0.8px;
+            font-weight: 400;
+            margin-top: 1px;
+        }
+
+        /* CUERPO PRINCIPAL */
+        .carnet-cuerpo {
+            display: flex;
+            padding: 10px 12px;
+            gap: 12px;
+            background: white;
+            position: relative;
+            flex-grow: 1;
+        }
+
+        /* Marca de agua sutil */
+        .carnet-cuerpo::before {
+            content: 'M';
+            position: absolute;
+            right: 10px;
+            bottom: 4px;
+            font-size: 70px;
+            font-weight: 900;
+            color: rgba(211,47,47,0.03);
+            font-family: 'Roboto Condensed', sans-serif;
+            pointer-events: none;
+            line-height: 1;
+        }
+
+        /* SECCIÓN FOTO */
+        .carnet-foto-seccion {
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .foto-marco {
+            width: 65px;
+            height: 80px;
+            border: 2px solid #c8d0dc;
+            background: linear-gradient(145deg, #f0f3f7 0%, #e0e6ef 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            border-radius: 3px;
+        }
+
+        .foto-marco img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .foto-placeholder-icon {
+            color: #b0bec5;
+            font-size: 26px;
+        }
+
+        /* Líneas decorativas bajo la foto */
+        .foto-lineas {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .foto-linea {
+            height: 1.5px;
+            border-radius: 1px;
+        }
+
+        .foto-linea-1 { background: #d32f2f; }
+        .foto-linea-2 { background: var(--dorado); width: 70%; }
+        .foto-linea-3 { background: var(--rojo); width: 40%; }
+
+        /* SECCIÓN DATOS */
+        .carnet-datos {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            padding-top: 4px;
+        }
+
+        .campo {
+            padding: 2px 0;
+            border-bottom: 1px solid #eef0f5;
+        }
+
+        .campo:last-child {
+            border-bottom: none;
+        }
+
+        .campo-etiqueta {
+            font-size: 5.5px;
+            font-weight: 700;
+            color: #d32f2f;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 0px;
+            font-family: 'Roboto Condensed', sans-serif;
+        }
+
+        .campo-valor {
+            font-size: 9px;
+            font-weight: 700;
+            color: #1a1a2e;
+            font-family: 'Roboto Condensed', sans-serif;
+            letter-spacing: 0.2px;
+            line-height: 1.1;
+        }
+
+        .campo-valor.grande {
+            font-size: 10px;
+            font-weight: 900;
+        }
+
+        /* Badge de cargo */
+        .cargo-badge-nuevo {
+            display: inline-block;
+            padding: 1px 6px;
+            border-radius: 2px;
+            font-size: 6px;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-family: 'Roboto Condensed', sans-serif;
+        }
+
+        .cargo-empacador { background: #e8f5e9; color: #2e7d32; border: 1px solid #a5d6a7; }
+        .cargo-conductor { background: #e3f2fd; color: #1565c0; border: 1px solid #90caf9; }
+        .cargo-master    { background: #fff8e1; color: #f57f17; border: 1px solid #ffcc80; }
+        .cargo-admin     { background: #fce4ec; color: #880e4f; border: 1px solid #f48fb1; }
+
+        /* Código numérico grande */
+        .codigo-numero {
+            font-size: 11px;
+            font-weight: 900;
+            color: #1a1a2e;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 2px;
+        }
+
+        /* BANDA INFERIOR / FOOTER */
+        .carnet-footer {
+            background: linear-gradient(90deg, #f5f7fa 0%, #eef0f5 100%);
+            border-top: 1px solid #dde3ee;
+            padding: 4px 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-codigo-barras {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .numero-id {
+            font-size: 7px;
+            font-weight: 700;
+            color: #78909c;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 0.5px;
+        }
+
+        /* SVG de código de barras inline */
+        .barras-svg {
+            display: flex;
+            align-items: center;
+            gap: 1px;
+            height: 16px;
+        }
+
+        .barra {
+            width: 2px;
+            background: #1a1a2e;
+            border-radius: 1px;
+        }
+
+        .barra.ancha { width: 4px; }
+        .barra.espacio { width: 3px; background: transparent; }
+
+        .footer-vence {
+            text-align: right;
+        }
+
+        .vence-label {
+            font-size: 5px;
+            font-weight: 700;
+            color: #90a4ae;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            display: block;
+        }
+
+        .vence-valor {
+            font-size: 8px;
+            font-weight: 800;
+            color: #1a1a2e;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 0.5px;
+        }
+
+        /* Línea de color por rol en el borde izquierdo */
+        .carnet::before {
+            content: '';
+            position: absolute;
+            left: 0; top: 0; bottom: 0;
+            width: 5px;
+        }
+
+        .carnet.rol-empacador::before { background: linear-gradient(to bottom, #43a047, #2e7d32); }
+        .carnet.rol-conductor::before { background: linear-gradient(to bottom, #1e88e5, #1565c0); }
+        .carnet.rol-master::before    { background: linear-gradient(to bottom, #ffb300, #f57f17); }
+        .carnet.rol-admin::before     { background: linear-gradient(to bottom, #e91e63, #880e4f); }
+
+        /* Botón eliminar */
+        .btn-eliminar-carnet {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--rojo);
+            color: white;
+            border: 2px solid white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            transition: all 0.2s;
+            box-shadow: 0 3px 10px rgba(211,47,47,0.4);
+            z-index: 10;
+        }
+
+        .btn-eliminar-carnet:hover {
+            background: var(--rojo-oscuro);
+            transform: scale(1.15);
+        }
+
+        /* Panel de impresión */
+        .panel-impresion {
+            background: white;
+            border-radius: 14px;
+            padding: 18px 24px;
+            box-shadow: 0 4px 16px rgba(10,35,66,0.08);
+            display: none;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        /* ============================================ */
+        /* PRINT STYLES */
+        /* ============================================ */
+        @media print {
+            body { 
+                background: white; 
+                padding: 0; 
+                margin: 0; 
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .panel-control, .panel-impresion, .btn-eliminar-carnet { display: none !important; }
+
+            .grid-credenciales {
+                display: grid;
+                grid-template-columns: 95mm 95mm;
+                gap: 5mm;
+                justify-content: center;
+                align-content: start;
+            }
+
+            .carnet-wrapper {
+                filter: none;
+                transform: none;
+                margin: 0;
+                page-break-inside: avoid;
+                break-inside: avoid;
+            }
+
+            .carnet {
+                width: 95mm;
+                height: 65mm;
+                border: 0.5px solid #ccc; /* Borde visible para recortar */
+                box-sizing: border-box; /* Asegurar que el borde no aumente el tamaño */
+            }
+        }
+
+        @page {
+            size: A4;
+            margin: 5mm;
+        }
+
+        /* ============================================ */
+        /* RESPONSIVE */
+        /* ============================================ */
+        @media (max-width: 600px) {
+            .grid-credenciales { grid-template-columns: 1fr; }
+            .carnet { width: 100%; height: auto; }
+            .carnet-cuerpo { flex-direction: column; }
+            .foto-marco { width: 100%; height: 120px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div style="max-width: 1300px; margin: 0 auto;">
+
+        <!-- ============================================ -->
+        <!-- PANEL DE CONTROL -->
+        <!-- ============================================ -->
+        <div class="panel-control">
+            <div class="panel-header">
+                <div class="panel-titulo">
+                    <div class="panel-icono">
+                        <i class="fas fa-id-badge"></i>
+                    </div>
+                    <div>
+                        <h1>Generador de Credenciales</h1>
+                        <span>VARIEDADES MAURO SAS — Sistema de Identificación</span>
+                    </div>
+                </div>
+                <button class="btn-salir" onclick="window.location.href='master.html'" style="background: var(--azul-medio);">
+                    <i class="fas fa-arrow-left"></i> Volver al Panel
+                </button>
+            </div>
+
+            <!-- Fila de controles -->
+            <div class="controles-fila">
+                <!-- Filtro de tipo -->
+                <div class="filtro-tipo">
+                    <button class="filtro-btn activo" data-tipo="todos" onclick="cambiarFiltro(this, 'todos')">
+                        Todos
+                    </button>
+                    <button class="filtro-btn" data-tipo="empacador" onclick="cambiarFiltro(this, 'empacador')">
+                        <i class="fas fa-box"></i> Empacadores
+                    </button>
+                    <button class="filtro-btn" data-tipo="conductor" onclick="cambiarFiltro(this, 'conductor')">
+                        <i class="fas fa-truck"></i> Conductores
+                    </button>
+                </div>
+
+                <!-- Selector de empleado -->
+                <select id="selectEmpleado" class="select-empleado" onchange="agregarEmpleado()">
+                    <option value="">-- Seleccionar empleado --</option>
+                </select>
+
+                <!-- Botones de acción -->
+                <button class="btn-accion btn-limpiar" onclick="limpiarTodo()">
+                    <i class="fas fa-trash-alt"></i> Limpiar
+                </button>
+
+                <!-- Info badge -->
+                <span class="info-badge" id="infoBadge">
+                    <i class="fas fa-layer-group"></i>
+                    <span id="infoBadgeTexto">0 carnés</span>
+                </span>
+            </div>
+        </div>
+
+        <!-- Panel de impresión -->
+        <div class="panel-impresion" id="panelImpresion">
+            <button class="btn-accion btn-imprimir" onclick="window.print()">
+                <i class="fas fa-print"></i> Imprimir Todo
+            </button>
+            <button class="btn-accion" style="background:#f0f3f8;color:#546e7a;border:1px solid #dde3ee;" onclick="alert('💡 Para PDF: Ctrl+P → Guardar como PDF')">
+                <i class="fas fa-file-pdf"></i> Exportar PDF
+            </button>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- GRID DE CREDENCIALES -->
+        <!-- ============================================ -->
+        <div class="grid-credenciales" id="gridCredenciales">
+            <div class="placeholder-vacio">
+                <i class="fas fa-id-card"></i>
+                <p>Selecciona un empleado de la lista para generar su carné</p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // =============================================
+        // ESTADO GLOBAL
+        // =============================================
+        let empleados = [];
+        let empleadosSeleccionados = [];
+        let filtroActivo = 'todos';
+
+        // =============================================
+        // INICIALIZACIÓN
+        // =============================================
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                if (typeof supabaseClient === 'undefined') {
+                    alert('Error: Supabase no está configurado correctamente');
+                    return;
+                }
+
+                const usuario = await verificarAcceso(['master', 'admin']);
+                if (!usuario) return;
+
+                await cargarEmpleados();
+
+            } catch (err) {
+                console.error('❌ Error init:', err);
+            }
+        });
+
+        // =============================================
+        // CAMBIAR FILTRO DE TIPO
+        // =============================================
+        function cambiarFiltro(btnEl, tipo) {
+            document.querySelectorAll('.filtro-btn').forEach(b => b.classList.remove('activo'));
+            btnEl.classList.add('activo');
+            filtroActivo = tipo;
+            cargarEmpleados();
+        }
+
+        // =============================================
+        // CARGAR EMPLEADOS DESDE SUPABASE
+        // =============================================
+        async function cargarEmpleados() {
+            try {
+                empleados = [];
+
+                const roles = filtroActivo === 'todos'
+                    ? ['empacador', 'conductor', 'master', 'admin']
+                    : [filtroActivo];
+
+                for (const rol of roles) {
+                    const { data, error } = await supabaseClient
+                        .from('usuarios')
+                        .select('id, nombre, codigo, rol, activo, ultimo_acceso, logo_url')
+                        .eq('rol', rol)
+                        .eq('activo', true)
+                        .order('nombre');
+
+                    if (!error && data) {
+                        data.forEach(u => empleados.push(u));
+                    }
+                }
+
+                // Ordenar por nombre
+                empleados.sort((a, b) => (a.nombre || '').localeCompare(b.nombre || ''));
+
+                // Actualizar selector
+                const sel = document.getElementById('selectEmpleado');
+                if (empleados.length === 0) {
+                    sel.innerHTML = '<option value="">-- No hay empleados registrados --</option>';
+                } else {
+                    const etiquetaRol = { empacador: '📦', conductor: '🚚', master: '👑', admin: '🛡️' };
+                    sel.innerHTML = '<option value="">-- Seleccionar empleado --</option>' +
+                        empleados.map(e =>
+                            `<option value="${e.id}">${etiquetaRol[e.rol] || '👤'} ${e.nombre} (${e.codigo})</option>`
+                        ).join('');
+                }
+
+            } catch (err) {
+                console.error('❌ Error cargando empleados:', err);
+            }
+        }
+
+        // =============================================
+        // AGREGAR EMPLEADO
+        // =============================================
+        function agregarEmpleado() {
+            const sel = document.getElementById('selectEmpleado');
+            const id = sel.value;
+
+            // Si no hay selección, solo retornar silenciosamente
+            if (!id) return;
+
+            console.log('🔍 Buscando empleado con id:', id, typeof id);
+            console.log('📋 Empleados disponibles:', empleados.map(e => ({id: e.id, tipo: typeof e.id, nombre: e.nombre})));
+
+            // Si ya está seleccionado, no duplicar
+            if (empleadosSeleccionados.some(e => String(e.id) === String(id))) return;
+
+            const emp = empleados.find(e => String(e.id) === String(id));
+            console.log('✅ Empleado encontrado:', emp);
+
+            if (emp) {
+                empleadosSeleccionados.push(emp);
+                renderizarCarnets();
+            } else {
+                console.error('❌ No se encontró empleado con id:', id);
+            }
+        }
+
+        // =============================================
+        // ELIMINAR EMPLEADO
+        // =============================================
+        function eliminarEmpleado(id) {
+            empleadosSeleccionados = empleadosSeleccionados.filter(e => String(e.id) !== String(id));
+            renderizarCarnets();
+        }
+
+        // =============================================
+        // LIMPIAR TODO
+        // =============================================
+        function limpiarTodo() {
+            if (empleadosSeleccionados.length === 0) return;
+            if (confirm('¿Eliminar todos los carnés generados?')) {
+                empleadosSeleccionados = [];
+                renderizarCarnets();
+            }
+        }
+
+        // =============================================
+        // RENDERIZAR CARNETS
+        // =============================================
+        function renderizarCarnets() {
+            const grid = document.getElementById('gridCredenciales');
+            const panelImp = document.getElementById('panelImpresion');
+            const badge = document.getElementById('infoBadge');
+            const badgeTexto = document.getElementById('infoBadgeTexto');
+
+            if (empleadosSeleccionados.length === 0) {
+                grid.innerHTML = `
+                    <div class="placeholder-vacio">
+                        <i class="fas fa-id-card"></i>
+                        <p>Selecciona un empleado de la lista para generar su carné</p>
+                    </div>`;
+                panelImp.style.display = 'none';
+                badge.style.display = 'none';
+                return;
+            }
+
+            badge.style.display = 'inline-block';
+            badgeTexto.textContent = `${empleadosSeleccionados.length} carné(s)`;
+            panelImp.style.display = 'flex';
+
+            grid.innerHTML = empleadosSeleccionados.map(emp => generarCarnetHTML(emp)).join('');
+        }
+
+        // =============================================
+        // GENERAR HTML DEL CARNET
+        // =============================================
+        function generarCarnetHTML(emp) {
+            // Fecha de vencimiento (1 año desde hoy)
+            const hoy = new Date();
+            const vence = new Date(hoy);
+            vence.setFullYear(vence.getFullYear() + 1);
+
+            const formatFecha = (d) =>
+                `${String(d.getDate()).padStart(2,'0')} ${d.toLocaleString('es-CO', {month:'short'}).toUpperCase()}/${d.getFullYear()}`;
+
+            const venceFmt = formatFecha(vence);
+            const emisionFmt = formatFecha(hoy);
+
+            // Datos del rol
+            const infoRol = {
+                empacador: { label: 'EMPACADOR',  clase: 'cargo-empacador', bg: 'rol-empacador' },
+                conductor: { label: 'CONDUCTOR',  clase: 'cargo-conductor', bg: 'rol-conductor' },
+                master:    { label: 'MASTER',      clase: 'cargo-master',    bg: 'rol-master'    },
+                admin:     { label: 'ADMINISTRADOR', clase: 'cargo-admin',   bg: 'rol-admin'     },
+            };
+            const rol = infoRol[emp.rol] || { label: emp.rol?.toUpperCase() || 'EMPLEADO', clase: 'cargo-empacador', bg: 'rol-empacador' };
+
+            // Separar nombre y apellidos (intento de división lógica)
+            const partes = (emp.nombre || '').trim().split(' ');
+            const nombres = partes.slice(0, Math.ceil(partes.length / 2)).join(' ');
+            const apellidos = partes.slice(Math.ceil(partes.length / 2)).join(' ');
+
+            // ID formateado
+            const codigoDisplay = String(emp.codigo || '').padStart(10, '0');
+            const idFormatted = codigoDisplay.replace(/(.{4})/g, '$1-').replace(/-$/, '');
+
+            // Código de barras generativo (basado en código)
+            const barras = generarBarras(emp.codigo);
+
+            return `
+                <div class="carnet-wrapper">
+                    <div class="carnet ${rol.bg}">
+
+                        <!-- BANDA SUPERIOR -->
+                        <div class="carnet-banda-top">
+                            <div class="banda-top-izq">
+                                <div class="titulo-carnet">Credencial de Empleado</div>
+                                <div class="subtitulo-carnet">VARIEDADES MAURO SAS · NIT 900.XXX.XXX-X</div>
+                            </div>
+                            <div class="banda-top-der">
+                                <div class="logo-empresa">MAURO<span>SAS</span></div>
+                                <div class="logo-sub">FERRETERÍA & VARIEDADES</div>
+                            </div>
+                        </div>
+
+                        <!-- CUERPO -->
+                        <div class="carnet-cuerpo">
+
+                            <!-- FOTO -->
+                            <div class="carnet-foto-seccion">
+                                <div class="foto-marco">
+                                    ${emp.logo_url 
+                                        ? `<img src="${emp.logo_url}" alt="${emp.nombre}">` 
+                                        : `<i class="fas fa-user foto-placeholder-icon"></i>`
+                                    }
+                                </div>
+                                <div class="foto-lineas">
+                                    <div class="foto-linea foto-linea-1"></div>
+                                    <div class="foto-linea foto-linea-2"></div>
+                                    <div class="foto-linea foto-linea-3"></div>
+                                </div>
+                            </div>
+
+                            <!-- DATOS -->
+                            <div class="carnet-datos">
+
+                                ${apellidos ? `
+                                <div class="campo">
+                                    <div class="campo-etiqueta">Nombre(s)</div>
+                                    <div class="campo-valor grande">${nombres.toUpperCase()}</div>
+                                </div>
+                                <div class="campo">
+                                    <div class="campo-etiqueta">Apellido(s)</div>
+                                    <div class="campo-valor grande">${apellidos.toUpperCase()}</div>
+                                </div>
+                                ` : `
+                                <div class="campo">
+                                    <div class="campo-etiqueta">Nombre Completo</div>
+                                    <div class="campo-valor grande">${(emp.nombre || '').toUpperCase()}</div>
+                                </div>
+                                `}
+
+                                <div class="campo">
+                                    <div class="campo-etiqueta">Cargo</div>
+                                    <span class="cargo-badge-nuevo ${rol.clase}">${rol.label}</span>
+                                </div>
+
+                                <div class="campo">
+                                    <div class="campo-etiqueta">Código de Empleado</div>
+                                    <div class="codigo-numero">${String(emp.codigo || '').padStart(5,'0')}</div>
+                                </div>
+
+                                <div class="campo">
+                                    <div class="campo-etiqueta">Fecha de Emisión</div>
+                                    <div class="campo-valor">${emisionFmt}</div>
+                                </div>
+
+                                <div class="campo">
+                                    <div class="campo-etiqueta">Fecha de Vencimiento</div>
+                                    <div class="campo-valor">${venceFmt}</div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <!-- FOOTER CON CÓDIGO DE BARRAS -->
+                        <div class="carnet-footer">
+                            <div class="footer-codigo-barras">
+                                <div class="barras-svg">
+                                    ${barras}
+                                </div>
+                                <span class="numero-id">${idFormatted}</span>
+                            </div>
+                            <div class="footer-vence">
+                                <span class="vence-label">Vence</span>
+                                <span class="vence-valor">${venceFmt}</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Botón eliminar -->
+                    <button class="btn-eliminar-carnet" onclick="eliminarEmpleado('${emp.id}')" title="Quitar este carné">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            `;
+        }
+
+        // =============================================
+        // GENERAR CÓDIGO DE BARRAS VISUAL (CSS)
+        // =============================================
+        function generarBarras(codigo) {
+            // Generamos barras deterministas basadas en el código del empleado
+            const seed = String(codigo || '12345').split('').reduce((acc, c) => acc + c.charCodeAt(0), 0);
+            let html = '';
+            const patron = [2,1,3,1,2,4,1,2,1,3,2,1,4,1,2,3,1,2,1,4,2,1,3,1,2];
+            for (let i = 0; i < patron.length; i++) {
+                const altura = 20 + ((seed + i * 7) % 10);
+                const ancho = i % 4 === 0 ? 3 : (i % 3 === 0 ? 1.5 : 1);
+                const espacio = i % 3 === 0 ? 'espacio' : '';
+                if (i % 5 === 4) {
+                    html += `<div class="barra espacio" style="height:${altura}px"></div>`;
+                }
+                html += `<div class="barra ${i%4===0?'ancha':''}" style="height:${altura}px;width:${ancho}px"></div>`;
+            }
+            return html;
+        }
+
+        // Exports
+        window.cambiarFiltro = cambiarFiltro;
+        window.agregarEmpleado = agregarEmpleado;
+        window.eliminarEmpleado = eliminarEmpleado;
+        window.limpiarTodo = limpiarTodo;
+
+    </script>
+
+</body>
+</html>

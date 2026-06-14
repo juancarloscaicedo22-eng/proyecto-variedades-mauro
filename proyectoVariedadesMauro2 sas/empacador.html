@@ -1,0 +1,2554 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAURO SAS - Empacador</title>
+    
+    <!-- Estilos -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+        }
+        
+        .top-bar {
+            background-color: #222;
+            color: white;
+            padding: 8px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            border-bottom: 3px solid #d32f2f;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .main-header {
+            background-color: white;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo {
+            background: linear-gradient(135deg, #d32f2f 0%, #b71c1c 100%);
+            color: white;
+            font-size: 28px;
+            font-weight: 800;
+            padding: 10px 20px;
+            border-radius: 8px 0 0 8px;
+        }
+        
+        .logo-sub {
+            background-color: #ffc107;
+            color: #222;
+            padding: 10px 15px;
+            border-radius: 0 8px 8px 0;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .user-name {
+            font-weight: 600;
+            color: #d32f2f;
+        }
+        
+        .btn-logout {
+            background: #d32f2f;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-logout:hover {
+            background: #b71c1c;
+            transform: translateY(-2px);
+        }
+        
+        .system-container {
+            background-color: white;
+            margin: 30px 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08); /* Sombra elegante */
+            padding: 35px;
+            border-top: 5px solid #d32f2f; /* Toque corporativo */
+        }
+        
+        /* =========================================== */
+        /* BANNER DE RUTAS */
+        /* =========================================== */
+        .banner-rutas {
+            background: linear-gradient(135deg, #1a237e 0%, #0d47a1 100%);
+            color: white;
+            padding: 30px 20px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            border: 2px solid #ffc107;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .banner-rutas::before {
+            content: "🚛";
+            position: absolute;
+            left: -20px;
+            top: -20px;
+            font-size: 120px;
+            opacity: 0.1;
+            transform: rotate(-15deg);
+        }
+        
+        .banner-rutas::after {
+            content: "📦";
+            position: absolute;
+            right: -20px;
+            bottom: -20px;
+            font-size: 120px;
+            opacity: 0.1;
+            transform: rotate(15deg);
+        }
+        
+        .banner-titulo {
+            font-size: 20px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+            color: #ffc107;
+            font-weight: 600;
+            position: relative;
+            display: inline-block;
+            padding: 0 20px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 30px;
+        }
+        
+        .banner-dia {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 0 rgba(0,0,0,0.3);
+        }
+        
+        .banner-seccion-carga {
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+        }
+        
+        .banner-label {
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #ffc107;
+            margin-bottom: 10px;
+        }
+        
+        .banner-rutas-hoy {
+            font-size: 24px;
+            font-weight: 700;
+            margin: 10px 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .ruta-hoy {
+            background: #ffc107;
+            color: #1a237e;
+            padding: 8px 20px;
+            border-radius: 40px;
+            display: inline-block;
+            font-size: 22px;
+            font-weight: 700;
+            box-shadow: 0 4px 0 #b28b00;
+        }
+        
+        .banner-info-entrega {
+            font-size: 20px;
+            margin: 15px 0;
+            padding: 10px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 50px;
+        }
+        
+        .banner-info-entrega strong {
+            color: #ffc107;
+            font-size: 24px;
+        }
+        
+        .banner-cali {
+            margin-top: 20px;
+            padding: 15px 25px;
+            background: #ffc107;
+            color: #1a237e;
+            border-radius: 50px;
+            font-size: 20px;
+            font-weight: 700;
+            display: inline-block;
+            box-shadow: 0 5px 0 #b28b00;
+        }
+        
+        .banner-cali::before {
+            content: "📍";
+            margin-right: 10px;
+        }
+        
+        .banner-footer {
+            margin-top: 20px;
+            font-size: 16px;
+            padding: 10px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 30px;
+        }
+        
+        /* =========================================== */
+        /* SELECTOR DE RUTA */
+        /* =========================================== */
+        .selector-ruta {
+            background: linear-gradient(135deg, #ffc107 0%, #ffb300 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            color: #222;
+        }
+        
+        .selector-ruta h3 {
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+        
+        .selector-ruta select {
+            width: 100%;
+            max-width: 300px;
+            padding: 12px;
+            border: 2px solid #fff;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            background-color: white;
+        }
+        
+        /* =========================================== */
+        /* FORMULARIO */
+        /* =========================================== */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #333;
+            font-size: 13px;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #ffc107;
+            box-shadow: 0 0 0 3px rgba(255, 193, 7, 0.2);
+            outline: none;
+        }
+        
+        .moneda-input {
+            position: relative;
+        }
+        
+        .moneda-input input {
+            padding-left: 30px;
+        }
+        
+        .moneda-prefijo {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #d32f2f;
+            font-weight: 700;
+        }
+        
+        /* =========================================== */
+        /* UNIDADES DE EMPAQUE */
+        /* =========================================== */
+        .unidades-empaque {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            border: 1px solid #e0e0e0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03); /* Relieve sutil */
+            transition: box-shadow 0.3s ease;
+        }
+        
+        .unidades-empaque:hover {
+            box-shadow: 0 6px 25px rgba(0,0,0,0.06);
+        }
+        
+        .unidades-titulo {
+            font-weight: 700;
+            color: #d32f2f;
+            margin-bottom: 20px;
+            font-size: 18px;
+            text-transform: uppercase;
+        }
+        
+        .unidades-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 15px;
+        }
+        
+        .unidad-item {
+            text-align: center;
+        }
+        
+        .unidad-item label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #555;
+            font-size: 12px;
+        }
+        
+        .unidad-item input {
+            width: 100%;
+            padding: 12px;
+            text-align: center;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+            transition: all 0.3s ease;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+        }
+        
+        .unidad-item input:focus {
+            border-color: #2196F3;
+            box-shadow: 0 0 0 3px rgba(33,150,243,0.15);
+            outline: none;
+        }
+        
+        /* =========================================== */
+        /* DETALLE DE EMPAQUE */
+        /* =========================================== */
+        .detalle-empaque-container {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #eee;
+        }
+        
+        .detalle-label {
+            font-weight: 700;
+            color: #d32f2f;
+            margin-bottom: 15px;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .detalle-label span {
+            background-color: #ffc107;
+            color: #222;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+        
+        .detalle-input-area {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .detalle-input-area textarea {
+            flex: 2;
+            min-width: 250px;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .detalle-preview {
+            flex: 1;
+            min-width: 200px;
+            background-color: white;
+            border: 2px solid #eee;
+            border-radius: 8px;
+            padding: 12px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        
+        .detalle-preview h4 {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 5px;
+        }
+        
+        .detalle-items {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .detalle-items li {
+            padding: 4px 0;
+            font-size: 13px;
+            border-bottom: 1px dashed #f0f0f0;
+        }
+        
+        .detalle-items li::before {
+            content: "•";
+            color: #d32f2f;
+            font-weight: bold;
+            display: inline-block;
+            width: 15px;
+        }
+        
+        .detalle-empty {
+            color: #999;
+            font-style: italic;
+            padding: 10px;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        /* =========================================== */
+        /* VISTA PREVIA (RESUMEN) */
+        /* =========================================== */
+        .vista-previa-empaque {
+            background: linear-gradient(to bottom right, #ffffff, #f8f9fa);
+            border: 2px dashed #ced4da;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: inset 0 0 15px rgba(0,0,0,0.02);
+            transition: all 0.3s ease;
+        }
+        
+        .vista-previa-empaque:hover {
+            border-color: #adb5bd;
+            background: #ffffff;
+        }
+        
+        .vista-previa-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            color: #495057;
+            margin-bottom: 15px;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 2px solid #e9ecef;
+            padding-bottom: 10px;
+        }
+        
+        .detalle-items-moderno {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .item-resumen {
+            background-color: white;
+            padding: 12px 15px;
+            border-radius: 8px;
+            border-left: 5px solid #28a745;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            font-weight: 600;
+            color: #333;
+            display: flex;
+            align-items: center;
+            font-size: 14px;
+        }
+        
+        .item-resumen::before {
+            content: "✓";
+            color: #28a745;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+        
+        .detalle-empty-moderno {
+            color: #adb5bd;
+            font-style: italic;
+            text-align: center;
+            padding: 20px;
+            font-weight: 500;
+            background: rgba(233, 236, 239, 0.5);
+            border-radius: 8px;
+        }
+        
+        /* =========================================== */
+        /* SUGERENCIAS */
+        /* =========================================== */
+        .sugerencias-container {
+            position: relative;
+        }
+        
+        .sugerencias-lista {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 0 0 8px 8px;
+            max-height: 200px;
+            overflow-y: auto;
+            z-index: 1000;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            display: none;
+        }
+        
+        .sugerencias-lista div {
+            padding: 10px 15px;
+            cursor: pointer;
+            border-bottom: 1px solid #eee;
+            transition: background 0.2s;
+        }
+        
+        .sugerencias-lista div:hover {
+            background-color: #ffc107;
+            color: #222;
+        }
+        
+        /* =========================================== */
+        /* BOTONES */
+        /* =========================================== */
+        .button-group {
+            display: flex;
+            gap: 15px;
+            justify-content: flex-end;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 14px 30px;
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 14px;
+            text-transform: uppercase;
+            transition: all 0.3s;
+            min-width: 140px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #d32f2f 0%, #b71c1c 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(211,47,47,0.3);
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #b71c1c 0%, #9a1717 100%);
+            box-shadow: 0 6px 20px rgba(211,47,47,0.4);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, #6c757d 0%, #5a6268 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(108,117,125,0.3);
+        }
+        
+        .btn-secondary:hover {
+            background: linear-gradient(135deg, #5a6268 0%, #495057 100%);
+            box-shadow: 0 6px 20px rgba(108,117,125,0.4);
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #28a745 0%, #218838 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(40,167,69,0.3);
+        }
+        
+        .btn-success:hover {
+            background: linear-gradient(135deg, #218838 0%, #1e7e34 100%);
+            box-shadow: 0 6px 20px rgba(40,167,69,0.4);
+        }
+        
+        /* =========================================== */
+        /* MENSAJES */
+        /* =========================================== */
+        .success-message,
+        .warning-message,
+        .error-message {
+            padding: 20px 25px;
+            border-radius: 12px;
+            margin: 0 auto 25px auto;
+            display: none;
+            border-left: 8px solid;
+            animation: slideIn 0.3s;
+            text-align: center;
+            font-size: 16px;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            max-width: 600px;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateY(-20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .success-message {
+            background-color: #d4edda;
+            color: #155724;
+            border-left-color: #28a745;
+        }
+        
+        .warning-message {
+            background-color: #fff3cd;
+            color: #856404;
+            border-left-color: #ffc107;
+        }
+        
+        .error-message {
+            background-color: #f8d7da;
+            color: #721c24;
+            border-left-color: #d32f2f;
+            border: 2px solid #f5c6cb;
+            border-left: 8px solid #d32f2f;
+        }
+        
+        /* =========================================== */
+        /* MODAL */
+        /* =========================================== */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            animation: fadeIn 0.3s;
+        }
+
+        /* =========================================== */
+        /* PANEL DE LÍOS DINÁMICO */
+        /* =========================================== */
+        .panel-lios-container {
+            background-color: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 25px;
+            display: none; /* Oculto por defecto */
+            animation: fadeIn 0.3s;
+        }
+
+        .panel-lios-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #ffeeba;
+            padding-bottom: 10px;
+        }
+
+        .panel-lios-titulo {
+            font-weight: 700;
+            color: #856404;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .panel-lios-contador {
+            background: #d32f2f;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        
+        .panel-lios-contador.ok {
+            background: #28a745;
+        }
+
+        /* =========================================== */
+        /* PANEL DE MANGUERAS DINÁMICO */
+        /* =========================================== */
+        .panel-mangs-container {
+            background-color: #d1ecf1;
+            border: 2px solid #17a2b8;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 25px;
+            display: none; /* Oculto por defecto */
+            animation: fadeIn 0.3s;
+        }
+
+        .panel-mangs-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #bee5eb;
+            padding-bottom: 10px;
+        }
+
+        .panel-mangs-titulo {
+            font-weight: 700;
+            color: #0c5460;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .panel-mangs-contador {
+            background: #d32f2f;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        
+        .panel-mangs-contador.ok {
+            background: #28a745;
+        }
+
+        /* =========================================== */
+        /* PANEL DE TUBOS DINÁMICO */
+        /* =========================================== */
+        .panel-tubos-container {
+            background-color: #e2e3e5;
+            border: 2px solid #6c757d;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 25px;
+            display: none; /* Oculto por defecto */
+            animation: fadeIn 0.3s;
+        }
+
+        .panel-tubos-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #d6d8db;
+            padding-bottom: 10px;
+        }
+
+        .panel-tubos-titulo {
+            font-weight: 700;
+            color: #383d41;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .panel-tubos-contador {
+            background: #d32f2f;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        
+        .panel-tubos-contador.ok {
+            background: #28a745;
+        }
+
+        /* =========================================== */
+        /* PANEL DE BUGGYS DINÁMICO */
+        /* =========================================== */
+        .panel-buggys-container {
+            background-color: #ffe8cc;
+            border: 2px solid #fd7e14;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 25px;
+            display: none; /* Oculto por defecto */
+            animation: fadeIn 0.3s;
+        }
+
+        .panel-buggys-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #ffd8a8;
+            padding-bottom: 10px;
+        }
+
+        .panel-buggys-titulo {
+            font-weight: 700;
+            color: #d9480f;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .panel-buggys-contador {
+            background: #d32f2f;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        
+        .panel-buggys-contador.ok {
+            background: #28a745;
+        }
+
+        /* =========================================== */
+        /* PANEL DE OTROS DINÁMICO */
+        /* =========================================== */
+        .panel-otros-container {
+            background-color: #f3e8fd;
+            border: 2px solid #845ef7;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 25px;
+            display: none; /* Oculto por defecto */
+            animation: fadeIn 0.3s;
+        }
+
+        .panel-otros-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #d0bfff;
+            padding-bottom: 10px;
+        }
+
+        .panel-otros-titulo {
+            font-weight: 700;
+            color: #5f3dc4;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .panel-otros-contador {
+            background: #d32f2f;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        
+        .panel-otros-contador.ok {
+            background: #28a745;
+        }
+
+        .fila-lio, .fila-mang, .fila-tubo, .fila-buggy, .fila-otro {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 12px;
+            align-items: center;
+            background: white;
+            padding: 10px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .fila-lio input[type="number"],
+        .fila-mang input[type="number"],
+        .fila-tubo input[type="number"],
+        .fila-buggy input[type="number"],
+        .fila-otro input[type="number"] {
+            width: 80px;
+            padding: 8px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .fila-lio select {
+            flex: 1;
+            padding: 8px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .modal-content {
+            background-color: white;
+            margin: 15% auto;
+            padding: 30px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.3);
+            border-top: 5px solid #d32f2f;
+        }
+        
+        .modal-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: flex-end;
+            margin-top: 25px;
+        }
+        
+        .char-counter {
+            font-size: 11px;
+            color: #666;
+            text-align: right;
+            margin-top: 3px;
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            border: 3px solid rgba(211, 47, 47, 0.3);
+            border-radius: 50%;
+            border-top-color: #d32f2f;
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .campo-obligatorio::after {
+            content: " *";
+            color: #d32f2f;
+            font-weight: bold;
+        }
+        
+        /* =========================================== */
+        /* RESPONSIVE */
+        /* =========================================== */
+        @media (max-width: 768px) {
+            .top-bar, .main-header {
+                padding: 10px 20px;
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .system-container {
+                margin: 10px 20px;
+                padding: 15px;
+            }
+            
+            .banner-dia {
+                font-size: 32px;
+            }
+            
+            .ruta-hoy {
+                font-size: 18px;
+                padding: 6px 15px;
+            }
+            
+            .button-group {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+            
+            .detalle-input-area {
+                flex-direction: column;
+            }
+        }
+    </style>
+    
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/constants.js"></script>
+</head>
+<body>
+    <div class="top-bar">
+        <div>📍 Carrera 8 # 18 - 45 | 📞 314 219 2063</div>
+        <div>🕒 Lun - Vie: 8:00 am - 6:00 pm</div>
+    </div>
+    
+    <div class="main-header">
+        <div class="logo-container">
+            <div class="logo">MAURO</div>
+            <div class="logo-sub">SU MEJOR ALIADO</div>
+        </div>
+        <div class="user-info">
+            <span class="user-name" id="userNameDisplay">Cargando...</span>
+            <a href="ranking.html" class="btn-ranking" style="background:#ffc107; color:#222; text-decoration:none; padding:8px 16px; border-radius:8px; font-weight:800; font-size: 13px; display:inline-flex; align-items:center; gap:5px; margin-right: 10px; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">🏆 RANKING</a>
+            <button class="btn-logout" onclick="cerrarSesion()">SALIR</button>
+        </div>
+    </div>
+    
+    <div class="system-container">
+        <!-- Mensajes -->
+        <div id="successMessage" class="success-message">✅ Pedido registrado exitosamente</div>
+        <div id="warningMessage" class="warning-message">⚠️ </div>
+        <div id="errorMessage" class="error-message">❌ </div>
+        
+        <!-- Modal cliente nuevo -->
+        <div id="nuevoClienteModal" class="modal">
+            <div class="modal-content">
+                <h3 style="color: #d32f2f;">👤 Cliente No Encontrado</h3>
+                <p id="clienteNuevoTexto"></p>
+                <p>¿Desea agregarlo como nuevo cliente?</p>
+                <div class="modal-buttons">
+                    <button class="btn-secondary" onclick="cerrarModal()">No</button>
+                    <button class="btn-primary" onclick="agregarClienteNuevo()">Sí</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Banner de rutas -->
+        <div class="banner-rutas" id="bannerRutas">
+            <div class="banner-titulo" id="bannerTitulo">🚛 PLAN DE CARGA DIARIO</div>
+            <div class="banner-dia" id="bannerDia">JUEVES</div>
+            
+            <div class="banner-seccion-carga">
+                <div class="banner-label">📦 HOY SE CARGA AL CAMIÓN:</div>
+                <div class="banner-rutas-hoy" id="bannerRutasHoy">
+                    <span class="ruta-hoy">TULUÁ/BUGALAGRANDE</span>
+                    <span class="ruta-hoy">JAMUNDÍ</span>
+                    <span class="ruta-hoy">PALMIRA</span>
+                </div>
+                <div class="banner-info-entrega" id="bannerInfoEntrega">
+                    ⏰ Se entrega el <strong>VIERNES</strong>
+                </div>
+            </div>
+            
+            <div class="banner-cali" id="bannerCali">
+                📍 CALI también se carga hoy (entrega mañana)
+            </div>
+            
+            <div class="banner-footer" id="bannerFooter">
+                🗓️ Mañana (VIERNES) se carga: DARIÉN (entrega SÁBADO)
+            </div>
+        </div>
+        
+        <!-- Selector de ruta -->
+        <div class="selector-ruta">
+            <h3>🚛 Selecciona la ruta del pedido:</h3>
+            <select id="rutaSelect">
+                <option value="">-- Seleccione una ruta --</option>
+                <option value="1">JAMUNDÍ</option>
+                <option value="2">NORTE DEL VALLE</option>
+                <option value="3">PALMIRA</option>
+                <option value="4">POPAYÁN CIUDAD</option>
+                <option value="5">POPAYÁN PUEBLOS</option>
+                <option value="6">TULUÁ</option>
+                <option value="7">TULUÁ / BUGALAGRANDE</option>
+                <option value="8">YUMBO</option>
+                <option value="9">DARIÉN</option>
+                <option value="10">DAGUA</option>
+                <option value="11">CANDELARIA</option>
+                <option value="12">CARTAGO</option>
+                <option value="13">CALI</option>
+                <option value="14">BUGA</option>
+                <option value="15">BUENAVENTURA</option>
+            </select>
+        </div>
+        
+        <!-- Formulario -->
+        <form id="empaqueForm">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label class="campo-obligatorio">📦 FACTURA:</label>
+                    <input type="text" id="factura" maxlength="20" required>
+                </div>
+                <div class="form-group">
+                    <label class="campo-obligatorio">📍 ESTA:</label>
+                    <select id="esta" required>
+                        <option value="">-- Seleccione --</option>
+                        <option value="A1">A1</option><option value="A2">A2</option><option value="A3">A3</option>
+                        <option value="A4">A4</option><option value="A5">A5</option><option value="A7">A7</option>
+                        <option value="A8">A8</option><option value="A9">A9</option><option value="A10">A10</option>
+                        <option value="A11">A11</option><option value="A12">A12</option><option value="A14">A14</option>
+                        <option value="A15">A15</option><option value="A16">A16</option><option value="A18">A18</option>
+                        <option value="A20">A20</option><option value="B21">B21</option><option value="B22">B22</option>
+                        <option value="B23">B23</option><option value="B24">B24</option><option value="B25">B25</option>
+                        <option value="B26">B26</option><option value="B27">B27</option><option value="B30">B30</option>
+                        <option value="B31">B31</option><option value="B34">B34</option><option value="B35">B35</option>
+                        <option value="B38">B38</option><option value="C41">C41</option><option value="C42">C42</option>
+                        <option value="C43">C43</option><option value="C44">C44</option><option value="C45">C45</option>
+                        <option value="C46">C46</option><option value="C47">C47</option><option value="C48">C48</option>
+                        <option value="C49">C49</option><option value="C50">C50</option><option value="C51">C51</option>
+                        <option value="C52">C52</option><option value="C54">C54</option><option value="C55">C55</option>
+                        <option value="C56">C56</option><option value="C58">C58</option><option value="C59">C59</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="campo-obligatorio">👤 CLIENTE:</label>
+                    <div class="sugerencias-container">
+                        <input type="text" id="cliente" maxlength="35" autocomplete="off" required>
+                        <div id="sugerenciasLista" class="sugerencias-lista"></div>
+                    </div>
+                    <div id="nombreCounter" class="char-counter">0/35</div>
+                </div>
+            </div>
+            
+            <div class="form-grid">
+                <div class="form-group moneda-input">
+                    <label>💰 CRÉDITO:</label>
+                    <span class="moneda-prefijo">$</span>
+                    <input type="text" id="credito" value="0">
+                </div>
+                <div class="form-group moneda-input">
+                    <label>💵 CONTADO:</label>
+                    <span class="moneda-prefijo">$</span>
+                    <input type="text" id="contado" value="0">
+                </div>
+            </div>
+            
+            <div class="unidades-empaque">
+                <div class="unidades-titulo">📦 UNIDADES (mínimo 1)</div>
+                <div class="unidades-grid">
+                    <div class="unidad-item"><label>CAJA</label><input type="text" id="caja" value="0" maxlength="4"></div>
+                    <div class="unidad-item"><label>BOLSA</label><input type="text" id="bolsa" value="0" maxlength="4"></div>
+                    <div class="unidad-item"><label>ESTOPA</label><input type="text" id="estopa" value="0" maxlength="4"></div>
+                    <div class="unidad-item"><label>LIO</label><input type="text" id="lio" value="0" maxlength="4"></div>
+                    <div class="unidad-item"><label>MANG</label><input type="text" id="mang" value="0" maxlength="4"></div>
+                    <div class="unidad-item"><label>TUBO</label><input type="text" id="tubo" value="0" maxlength="4"></div>
+                    <div class="unidad-item"><label>BUGGY</label><input type="text" id="buggy" value="0" maxlength="4"></div>
+                    <div class="unidad-item"><label>OTRO</label><input type="text" id="otro" value="0" maxlength="4"></div>
+                </div>
+            </div>
+
+            <!-- PANEL DE LÍOS DINÁMICO -->
+            <div id="panelLios" class="panel-lios-container">
+                <div class="panel-lios-header" style="flex-direction: column; align-items: flex-start; gap: 10px;">
+                    <div class="panel-lios-titulo" style="width: 100%; justify-content: space-between;">
+                        <span>📝 DETALLE DE LÍOS</span>
+                        <span id="contadorLios" class="panel-lios-contador">0 / 0 Asignados</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 10px; width: 100%; margin-top: 10px; padding-top: 10px; border-top: 1px dashed #ffeeba; flex-wrap: wrap;">
+                        <label style="font-weight: bold; color: #856404; font-size: 14px; margin: 0;">¿Cuántos TIPOS distintos de líos lleva?</label>
+                        <input type="number" id="cantTiposLio" min="1" max="10" value="1" style="width: 60px; padding: 8px; text-align: center; font-weight: bold; border: 2px solid #ffc107; border-radius: 5px; background: white;" onchange="generarFilasPorTipos()" onkeyup="generarFilasPorTipos()">
+                    </div>
+                </div>
+                
+                <div id="contenedorFilasLios">
+                    <!-- Las filas se insertarán aquí dinámicamente -->
+                </div>
+            </div>
+
+            <!-- PANEL DE MANGUERAS DINÁMICO -->
+            <div id="panelMangs" class="panel-mangs-container">
+                <div class="panel-mangs-header" style="flex-direction: column; align-items: flex-start; gap: 10px;">
+                    <div class="panel-mangs-titulo" style="width: 100%; justify-content: space-between;">
+                        <span>💧 DETALLE DE MANGUERAS</span>
+                        <span id="contadorMangs" class="panel-mangs-contador">0 / 0 Asignadas</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 10px; width: 100%; margin-top: 10px; padding-top: 10px; border-top: 1px dashed #bee5eb; flex-wrap: wrap;">
+                        <label style="font-weight: bold; color: #0c5460; font-size: 14px; margin: 0;">¿Cuántos TIPOS distintos de MANGUERAS lleva?</label>
+                        <input type="number" id="cantTiposMang" min="1" max="10" value="1" style="width: 60px; padding: 8px; text-align: center; font-weight: bold; border: 2px solid #17a2b8; border-radius: 5px; background: white;" onchange="generarFilasPorTiposMang()" onkeyup="generarFilasPorTiposMang()">
+                    </div>
+                </div>
+                
+                <div id="contenedorFilasMangs">
+                    <!-- Las filas se insertarán aquí dinámicamente -->
+                </div>
+            </div>
+
+            <!-- PANEL DE TUBOS DINÁMICO -->
+            <div id="panelTubos" class="panel-tubos-container">
+                <div class="panel-tubos-header" style="flex-direction: column; align-items: flex-start; gap: 10px;">
+                    <div class="panel-tubos-titulo" style="width: 100%; justify-content: space-between;">
+                        <span>🔘 DETALLE DE TUBOS</span>
+                        <span id="contadorTubos" class="panel-tubos-contador">0 / 0 Asignados</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 10px; width: 100%; margin-top: 10px; padding-top: 10px; border-top: 1px dashed #d6d8db; flex-wrap: wrap;">
+                        <label style="font-weight: bold; color: #383d41; font-size: 14px; margin: 0;">¿Cuántos TIPOS distintos de TUBOS lleva?</label>
+                        <input type="number" id="cantTiposTubo" min="1" max="10" value="1" style="width: 60px; padding: 8px; text-align: center; font-weight: bold; border: 2px solid #6c757d; border-radius: 5px; background: white;" onchange="generarFilasPorTiposTubo()" onkeyup="generarFilasPorTiposTubo()">
+                    </div>
+                </div>
+                
+                <div id="contenedorFilasTubos">
+                    <!-- Las filas se insertarán aquí dinámicamente -->
+                </div>
+            </div>
+
+            <!-- PANEL DE BUGGYS DINÁMICO -->
+            <div id="panelBuggys" class="panel-buggys-container">
+                <div class="panel-buggys-header" style="flex-direction: column; align-items: flex-start; gap: 10px;">
+                    <div class="panel-buggys-titulo" style="width: 100%; justify-content: space-between;">
+                        <span>🛒 DETALLE DE BUGGYS</span>
+                        <span id="contadorBuggys" class="panel-buggys-contador">0 / 0 Asignados</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 10px; width: 100%; margin-top: 10px; padding-top: 10px; border-top: 1px dashed #ffd8a8; flex-wrap: wrap;">
+                        <label style="font-weight: bold; color: #d9480f; font-size: 14px; margin: 0;">¿Cuántos TIPOS distintos de BUGGYS lleva?</label>
+                        <input type="number" id="cantTiposBuggy" min="1" max="10" value="1" style="width: 60px; padding: 8px; text-align: center; font-weight: bold; border: 2px solid #fd7e14; border-radius: 5px; background: white;" onchange="generarFilasPorTiposBuggy()" onkeyup="generarFilasPorTiposBuggy()">
+                    </div>
+                </div>
+                
+                <div id="contenedorFilasBuggys">
+                    <!-- Las filas se insertarán aquí dinámicamente -->
+                </div>
+            </div>
+
+            <!-- PANEL DE OTROS DINÁMICO -->
+            <div id="panelOtros" class="panel-otros-container">
+                <div class="panel-otros-header" style="flex-direction: column; align-items: flex-start; gap: 10px;">
+                    <div class="panel-otros-titulo" style="width: 100%; justify-content: space-between;">
+                        <span>📦 DETALLE DE OTROS (Paquetes, Rollos, etc.)</span>
+                        <span id="contadorOtros" class="panel-otros-contador">0 / 0 Asignados</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 10px; width: 100%; margin-top: 10px; padding-top: 10px; border-top: 1px dashed #d0bfff; flex-wrap: wrap;">
+                        <label style="font-weight: bold; color: #5f3dc4; font-size: 14px; margin: 0;">¿Cuántos TIPOS distintos de OTROS lleva?</label>
+                        <input type="number" id="cantTiposOtro" min="1" max="15" value="1" style="width: 60px; padding: 8px; text-align: center; font-weight: bold; border: 2px solid #845ef7; border-radius: 5px; background: white;" onchange="generarFilasPorTiposOtro()" onkeyup="generarFilasPorTiposOtro()">
+                    </div>
+                </div>
+                
+                <div id="contenedorFilasOtros">
+                    <!-- Las filas se insertarán aquí dinámicamente -->
+                </div>
+            </div>
+            <!-- VISTA PREVIA GLOBAL DEL EMPAQUE -->
+            <div class="vista-previa-empaque">
+                <div class="vista-previa-header">
+                    <span style="font-size: 18px;">📋</span>
+                    <span>RESUMEN DE EMPAQUE</span>
+                </div>
+                <!-- CAMPO DETALLE OCULTO (Gestionado dinámicamente) para la base de datos -->
+                <input type="hidden" id="detalle" value="">
+                
+                <div id="detalleItemsContainer" class="detalle-items-moderno">
+                    <div class="detalle-empty-moderno">Aún no hay items registrados en el empaque.</div>
+                </div>
+            </div>
+            
+            <div class="button-group">
+                <button type="submit" class="btn btn-primary" id="btnEnviar">📤 ENVIAR</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // ===========================================
+        // VARIABLES GLOBALES
+        // ===========================================
+        let usuarioActual = null;
+        let todosLosClientes = [];
+        let clientePendiente = null;
+        let rutaPendiente = null;
+        
+        // Catálogo de Líos Predeterminados
+        const TIPOS_LIO_CATALOGO = [
+            "LIO CANALETAS", "LIO TUBO CORTINERO", "LIO TUBO PRESION", 
+            "LIO PIRAGUA PECHOPALOMA", "LIO PIRAGUA TRADICIONAL", "LIO ANGULOS", 
+            "LIO OMEGAS", "LIO ESQUINEROS", "LIO PARALES", "LIO CANALES", 
+            "LIO VARILLA X1M", "LIO VARILLA X3M", "LIO VARILLA COOPER", 
+            "LIO PALAS", "LIO PALA DRAGA", "LIO CABOS", "TELA VERDE", 
+            "LIO MANGUERA SUAM", "LIO MANGUERA NIVEL", "LIO X2 CAJAS", 
+            "LIO X3 CAJAS", "LIO X4 CAJAS", "LIO X5 CAJAS", "LIO X6 CAJAS", 
+            "LIO X7 CAJAS", "LIO X8 CAJAS", "LIO VIGUETAS", "LIO X2 MALLAS", 
+            "LIO X3 MALLAS", "LIO X4 MALLAS", "LIO BARRA AGRICOLA", "LIO ANJEO"
+        ];
+
+        // Catálogo de Mangueras Predeterminado
+        const TIPOS_MANG_CATALOGO = [
+            "MANGUERA NIVEL", "MANGUERA SUAM", "MANGUERA SUAM BICOLOR", 
+            "MANGUERA COMPRESOR", "MANGUERA CORAZA", "MANGUERA GAS AMARILLA"
+        ];
+
+        // Catálogo de Tubos Predeterminado
+        const TIPOS_TUBO_CATALOGO = [
+            "TUBO SANITARIO 1 1/2\"", "TUBO SANITARIO 2\"", "TUBO SANITARIO 3\"", 
+            "TUBO SANITARIO 4\"", "TUBO SANITARIO 6\"", 
+            "TUBO CORRUGADO 6\"", "TUBO CORRUGADO 8\""
+        ];
+
+        // Catálogo de Buggys Predeterminado
+        const TIPOS_BUGGY_CATALOGO = [
+            "BUGGI BELLOTA ANTI", "BUGGI BELLOTA PLASTICO", 
+            "BUGGI MACHO CONSTRUCTOR", "BUGGI MACHO PLASTICO", 
+            "BUGGI IMSA VERDE"
+        ];
+
+        // Catálogo de Otros Predeterminado
+        const TIPOS_OTRO_CATALOGO = [
+            "ALAMBRE PUA", "ROLLO PEALPE", "PAQUETE NEGRO", 
+            "BALDE PINTURA", "CUÑETE PINTURA", "PAQUETE ACRONAL", 
+            "PAQUETE RODILLO", "PAQUETE LAMPARA", "PAQUETE HERRAMIENTA"
+        ];
+        
+        // ===========================================
+        // CONFIGURACIÓN DE INPUTS DE UNIDADES
+        // ===========================================
+        function configurarInputsUnidades() {
+            const inputsUnidades = ['caja', 'bolsa', 'estopa', 'lio', 'mang', 'tubo', 'buggy', 'otro'];
+            
+            inputsUnidades.forEach(id => {
+                const input = document.getElementById(id);
+                
+                // Efecto acordeón para paneles dinámicos y Seleccionar todo si es 0
+                input.addEventListener('focus', function() {
+                    if (this.value === '0') {
+                        this.select();
+                    }
+                    enfocarUnidadEspecial(id);
+                });
+                
+                // Borrar "0" al hacer click
+                input.addEventListener('click', function() {
+                    if (this.value === '0') {
+                        this.value = '';
+                    }
+                });
+                
+                // Si empieza a escribir y el valor es "0", limpiarlo
+                input.addEventListener('keydown', function() {
+                    if (this.value === '0') {
+                        this.value = '';
+                    }
+                });
+                
+                // Al perder foco, si está vacío vuelve a "0"; además filtra caracteres no numéricos
+                input.addEventListener('blur', function() {
+                    if (this.value === '' || this.value === null) {
+                        this.value = '0';
+                    } else {
+                        this.value = this.value.replace(/[^0-9]/g, '');
+                    }
+                });
+            });
+        }
+        
+        // ===========================================
+        // VALIDACIÓN DE VALORES MONETARIOS
+        // ===========================================
+        function validarValoresMonetarios() {
+            const credito = obtenerValorMonetario(document.getElementById('credito'));
+            const contado = obtenerValorMonetario(document.getElementById('contado'));
+            
+            if (credito === 0 && contado === 0) {
+                mostrarError('❌ Debe tener valor en CRÉDITO o CONTADO');
+                return false;
+            }
+            return true;
+        }
+        
+        // ===========================================
+        // VERIFICAR USUARIO
+        // ===========================================
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                // Verificar que el usuario es empacador
+                usuarioActual = await verificarAcceso(['empacador']);
+                if (!usuarioActual) return;
+                
+                // Mostrar nombre
+                document.getElementById('userNameDisplay').innerText = usuarioActual.nombre;
+                
+                // Actualizar banner
+                actualizarBannerRutas();
+                
+                // Configurar eventos
+                configurarEventos();
+                
+                // configurar comportamiento especial de inputs numéricos
+                configurarInputsUnidades();
+                
+                // Cargar clientes iniciales EN SEGUNDO PLANO (sin await) para no bloquear la pantalla
+                document.getElementById('cliente').placeholder = "⏳ Cargando clientes...";
+                cargarClientesInicial().then(() => {
+                    document.getElementById('cliente').placeholder = "Buscar cliente...";
+                });
+                
+                console.log('✅ Panel de empacador inicializado y rápido');
+                
+            } catch (error) {
+                console.error('Error en inicialización:', error);
+            }
+        });
+        
+        // ===========================================
+        // CONFIGURAR EVENTOS
+        // ===========================================
+        function configurarEventos() {
+            const rutaSelect = document.getElementById('rutaSelect');
+            const clienteInput = document.getElementById('cliente');
+            const detalleTextarea = document.getElementById('detalle');
+            
+            rutaSelect.addEventListener('change', cargarClientesPorRuta);
+            
+            // Usar debounce para búsquedas (optimización de velocidad de tipeo)
+            const buscarSugerenciasRapido = typeof debounce === 'function' ? debounce(buscarSugerencias, 300) : buscarSugerencias;
+            clienteInput.addEventListener('input', buscarSugerenciasRapido);
+            
+            // Formateo de moneda
+            document.getElementById('credito').addEventListener('input', (e) => formatearMoneda(e.target));
+            document.getElementById('contado').addEventListener('input', (e) => formatearMoneda(e.target));
+            
+            // Vista previa de detalle
+            detalleTextarea.addEventListener('input', actualizarVistaPrevia);
+            
+            // Validación de unidades
+            ['caja','bolsa','estopa','lio','mang','tubo','buggy','otro'].forEach(id => {
+                document.getElementById(id).addEventListener('input', (e) => validarNumeroEntero(e.target));
+            });
+            
+            // Envío del formulario
+            document.getElementById('empaqueForm').addEventListener('submit', manejarEnvio);
+            
+            // Cerrar sugerencias al hacer clic fuera
+            document.addEventListener('click', (e) => {
+                if (!e.target.closest('.sugerencias-container')) {
+                    document.getElementById('sugerenciasLista').style.display = 'none';
+                }
+            });
+
+            // Escuchar cambios en inputs para panele dinámicos
+            document.getElementById('lio').addEventListener('input', manejarCambioCantLios);
+            document.getElementById('lio').addEventListener('blur', manejarCambioCantLios);
+            document.getElementById('mang').addEventListener('input', manejarCambioCantMangs);
+            document.getElementById('mang').addEventListener('blur', manejarCambioCantMangs);
+            document.getElementById('tubo').addEventListener('input', manejarCambioCantTubos);
+            document.getElementById('tubo').addEventListener('blur', manejarCambioCantTubos);
+            document.getElementById('buggy').addEventListener('input', manejarCambioCantBuggys);
+            document.getElementById('buggy').addEventListener('blur', manejarCambioCantBuggys);
+            document.getElementById('otro').addEventListener('input', manejarCambioCantOtros);
+            document.getElementById('otro').addEventListener('blur', manejarCambioCantOtros);
+            
+            // Re-evaluar paneles si cambian cosas manualmente en detalle
+            document.getElementById('detalle').addEventListener('blur', sincronizarTodoElDetalle);
+        }
+
+        // ===========================================
+        // ACORDEÓN DE PANELES (OCULTAR AL SALIR)
+        // ===========================================
+        function enfocarUnidadEspecial(idCaja) {
+            // Ocultar todos primero
+            ['panelLios', 'panelMangs', 'panelTubos', 'panelBuggys', 'panelOtros'].forEach(id => {
+                const p = document.getElementById(id);
+                if(p) p.style.display = 'none';
+            });
+            
+            // Re-evaluar solo el que recibió foco (para mostrarlo si su cant > 0)
+            if (idCaja === 'lio') manejarCambioCantLios();
+            if (idCaja === 'mang') manejarCambioCantMangs();
+            if (idCaja === 'tubo') manejarCambioCantTubos();
+            if (idCaja === 'buggy') manejarCambioCantBuggys();
+            if (idCaja === 'otro') manejarCambioCantOtros();
+        }
+        
+        // ===========================================
+        // FUNCIONES DEL BANNER
+        // ===========================================
+        function actualizarBannerRutas() {
+            const hoy = new Date();
+            const diaSemana = hoy.getDay();
+            
+            // Usar constantes de RUTAS_POR_DIA
+            const info = window.RUTAS_POR_DIA?.[diaSemana] || {
+                dia: "HOY",
+                rutasHoy: ["JAMUNDÍ", "PALMIRA", "TULUÁ"],
+                entrega: "MAÑANA",
+                proxDia: "MAÑANA",
+                proxRutas: ["CANDELARIA", "BUGA"],
+                proxEntrega: "PASADO MAÑANA"
+            };
+            
+            // Formatear rutas de hoy
+            let rutasHoyHTML = '';
+            if (info.rutasHoy[0] !== "DESCANSO") {
+                info.rutasHoy.forEach(ruta => {
+                    rutasHoyHTML += `<span class="ruta-hoy">${ruta}</span>`;
+                });
+            } else {
+                rutasHoyHTML = `<span class="ruta-hoy" style="background:#9e9e9e;">😴 HOY DESCANSO</span>`;
+            }
+            
+            // Actualizar DOM
+            document.getElementById('bannerDia').innerText = info.dia;
+            document.getElementById('bannerRutasHoy').innerHTML = rutasHoyHTML;
+            document.getElementById('bannerInfoEntrega').innerHTML = `⏰ Se entrega el <strong>${info.entrega}</strong>`;
+            document.getElementById('bannerCali').innerHTML = '📍 CALI también se carga hoy (entrega mañana)';
+            
+            if (info.proxRutas[0] !== "DESCANSO") {
+                document.getElementById('bannerFooter').innerHTML = 
+                    `🗓️ Mañana (${info.proxDia}) se carga: ${info.proxRutas.join(', ')} (entrega ${info.proxEntrega})`;
+            } else {
+                document.getElementById('bannerFooter').innerHTML = `🗓️ Mañana (${info.proxDia}) descanso`;
+            }
+        }
+        
+        // ===========================================
+        // FUNCIONES DE CLIENTES
+        // ===========================================
+        async function cargarClientesInicial() {
+            try {
+                const { data } = await supabaseClient
+                    .from('clientes_por_ruta')
+                    .select('nombre_completo')
+                    .limit(1000);
+                todosLosClientes = data?.map(c => c.nombre_completo) || [];
+            } catch (error) {
+                console.error('Error cargando clientes:', error);
+            }
+        }
+        
+        async function cargarClientesPorRuta() {
+            const rutaId = parseInt(document.getElementById('rutaSelect').value);
+            if (!rutaId) return;
+            
+            try {
+                const { data } = await supabaseClient
+                    .from('clientes_por_ruta')
+                    .select('nombre_completo')
+                    .eq('ruta_id', rutaId)
+                    .order('nombre_completo');
+                todosLosClientes = data?.map(c => c.nombre_completo) || [];
+            } catch (error) {
+                console.error('Error cargando clientes:', error);
+            }
+        }
+        
+        function buscarSugerencias() {
+            const texto = document.getElementById('cliente').value.toLowerCase();
+            const lista = document.getElementById('sugerenciasLista');
+            
+            // Actualizar contador
+            document.getElementById('nombreCounter').innerText = 
+                document.getElementById('cliente').value.length + '/35';
+            
+            if (texto.length < 2) {
+                lista.style.display = 'none';
+                return;
+            }
+            
+            if (todosLosClientes.length === 0) {
+                 lista.innerHTML = '<div style="color: grey; font-style: italic;">⏳ Cargando base de datos...</div>';
+                 lista.style.display = 'block';
+                 return;
+            }
+            
+            const sugerencias = todosLosClientes
+                .filter(c => c.toLowerCase().includes(texto))
+                .slice(0, 10);
+            
+            if (sugerencias.length) {
+                lista.innerHTML = sugerencias.map(c => 
+                    `<div onclick="seleccionarCliente('${c.replace(/'/g, "\\'")}')">${c}</div>`
+                ).join('');
+                lista.style.display = 'block';
+            } else {
+                lista.style.display = 'none';
+            }
+        }
+        
+        window.seleccionarCliente = function(cliente) {
+            document.getElementById('cliente').value = cliente;
+            document.getElementById('sugerenciasLista').style.display = 'none';
+            document.getElementById('nombreCounter').innerText = cliente.length + '/35';
+        };
+        
+        // ===========================================
+        // VISTA PREVIA DE DETALLE
+        // ===========================================
+        function actualizarVistaPrevia() {
+            const detalle = document.getElementById('detalle').value;
+            const container = document.getElementById('detalleItemsContainer');
+            
+            // Si el contenedor visual ya no existe en el DOM, no hacer nada.
+            if (!container) return;
+            
+            if (!detalle.trim()) {
+                container.innerHTML = '<div class="detalle-empty">Escribe items...</div>';
+                return;
+            }
+            
+            const items = detalle.split(',').map(i => i.trim()).filter(i => i);
+            container.innerHTML = items.length ? 
+                '<ul class="detalle-items">' + items.map(i => `<li>${i}</li>`).join('') + '</ul>' :
+                '<div class="detalle-empty">Escribe items...</div>';
+        }
+
+        // ===========================================
+        // MÓDULO DE LÍOS DINÁMICOS
+        // ===========================================
+        function manejarCambioCantLios() {
+            const cantLioInput = parseInt(document.getElementById('lio').value) || 0;
+            const panel = document.getElementById('panelLios');
+            const contenedorFilas = document.getElementById('contenedorFilasLios');
+            
+            if (cantLioInput > 0) {
+                panel.style.display = 'block';
+                
+                // Si está vacío, generar filas
+                if (contenedorFilas.children.length === 0) {
+                    document.getElementById('cantTiposLio').value = 1;
+                    generarFilasPorTipos();
+                } else {
+                    actualizarContadorLios();
+                }
+            } else {
+                panel.style.display = 'none';
+            }
+        }
+
+        function generarFilasPorTipos() {
+            let cantTipos = parseInt(document.getElementById('cantTiposLio').value) || 1;
+            if (cantTipos < 1) cantTipos = 1; 
+            if (cantTipos > 15) cantTipos = 15; 
+            
+            const contenedor = document.getElementById('contenedorFilasLios');
+            const totalLio = parseInt(document.getElementById('lio').value) || 0;
+            
+            // Guardar valores anteriores si existen
+            const selectsActuales = Array.from(document.querySelectorAll('.select-tipo-lio-fila')).map(s => s.value);
+            const inputsActuales = Array.from(document.querySelectorAll('.input-cant-lio-fila')).map(i => i.value);
+            
+            contenedor.innerHTML = ''; // Limpiar
+            
+            const optionsHTML = TIPOS_LIO_CATALOGO.map(tipo => `<option value="${tipo}">`).join('');
+            
+            for (let i = 0; i < cantTipos; i++) {
+                const filaDiv = document.createElement('div');
+                filaDiv.className = 'fila-lio';
+                
+                // El usuario solicitó inicializar todo visualmente en 0 (a menos que ya se hubiera tipeado)
+                let valorInput = inputsActuales[i] !== undefined ? inputsActuales[i] : "0";
+                let valorSelect = selectsActuales[i] || "";
+                
+                // Modificado a Datalist para permitir manuales
+                filaDiv.innerHTML = `
+                    <div style="font-weight: bold; color: #856404; width: 60px; font-size: 13px;">Item ${i+1}:</div>
+                    <input type="number" min="0" placeholder="0" class="input-cant-lio-fila" value="${valorInput}" onchange="actualizarContadorLios()" onkeyup="actualizarContadorLios()" onfocus="this.select()" onclick="this.select()">
+                    <input type="text" list="lista-lio-${i}" placeholder="Escriba o seleccione..." class="select-tipo-lio-fila" value="${valorSelect}" oninput="this.value = this.value.toUpperCase(); actualizarContadorLios()" onfocus="this.select()" onclick="this.select()" style="flex: 1; padding: 8px; border: 2px solid #e0e0e0; border-radius: 6px; font-weight: bold; color: #333;">
+                    <datalist id="lista-lio-${i}">${optionsHTML}</datalist>
+                `;
+                
+                contenedor.appendChild(filaDiv);
+            }
+            
+            actualizarContadorLios();
+        }
+
+        function actualizarContadorLios() {
+            const cantTotalLio = parseInt(document.getElementById('lio').value) || 0;
+            const inputsFila = document.querySelectorAll('.input-cant-lio-fila');
+            const selectsFila = document.querySelectorAll('.select-tipo-lio-fila');
+            let asignados = 0;
+            
+            inputsFila.forEach(inp => {
+                asignados += (parseInt(inp.value) || 0);
+            });
+            
+            const contadorEl = document.getElementById('contadorLios');
+            contadorEl.innerText = `${asignados} / ${cantTotalLio} Asignados`;
+            
+            if (asignados === cantTotalLio && cantTotalLio > 0) {
+                contadorEl.classList.add('ok');
+            } else {
+                contadorEl.classList.remove('ok');
+            }
+            
+            sincronizarTodoElDetalle();
+        }
+
+        // ===========================================
+        // SINCRONIZACIÓN GLOBAL DE DETALLES
+        // ===========================================
+        function sincronizarTodoElDetalle() {
+            let todosLosItems = [];
+
+            // 1. Obtener items de LÍOS
+            if ((parseInt(document.getElementById('lio').value) || 0) > 0) {
+                todosLosItems = todosLosItems.concat(obtenerItemsDePanel('.input-cant-lio-fila', '.select-tipo-lio-fila'));
+            }
+            
+            // 2. Obtener items de MANGUERAS
+            if ((parseInt(document.getElementById('mang').value) || 0) > 0) {
+                todosLosItems = todosLosItems.concat(obtenerItemsDePanel('.input-cant-mang-fila', '.select-tipo-mang-fila'));
+            }
+            
+            // 3. Obtener items de TUBOS
+            if ((parseInt(document.getElementById('tubo').value) || 0) > 0) {
+                todosLosItems = todosLosItems.concat(obtenerItemsDePanel('.input-cant-tubo-fila', '.select-tipo-tubo-fila'));
+            }
+            
+            // 4. Obtener items de BUGGYS
+            if ((parseInt(document.getElementById('buggy').value) || 0) > 0) {
+                todosLosItems = todosLosItems.concat(obtenerItemsDePanel('.input-cant-buggy-fila', '.select-tipo-buggy-fila'));
+            }
+            
+            // 5. Obtener items de OTROS
+            if ((parseInt(document.getElementById('otro').value) || 0) > 0) {
+                todosLosItems = todosLosItems.concat(obtenerItemsDePanel('.input-cant-otro-fila', '.select-tipo-otro-fila'));
+            }
+
+            // Actualizar el valor del input oculto
+            const detalleTextarea = document.getElementById('detalle');
+            detalleTextarea.value = todosLosItems.join(', ');
+
+            // Actualizar la vista previa visual
+            actualizarVistaPrevia();
+        }
+
+        function obtenerItemsDePanel(claseCant, claseTipo) {
+            const inputsCant = document.querySelectorAll(claseCant);
+            const inputsTipo = document.querySelectorAll(claseTipo);
+            let items = [];
+
+            if (!inputsCant || !inputsTipo) return items;
+
+            for (let i = 0; i < inputsCant.length; i++) {
+                const cant = parseInt(inputsCant[i].value) || 0;
+                const tipo = inputsTipo[i] ? inputsTipo[i].value.trim() : "";
+                if (cant > 0 && tipo) {
+                    items.push(`${cant} ${tipo}`);
+                }
+            }
+            return items;
+        }
+
+        // ===========================================
+        // MÓDULO DE MANGUERAS DINÁMICAS (MANG)
+        // ===========================================
+        function manejarCambioCantMangs() {
+            const cantMangInput = parseInt(document.getElementById('mang').value) || 0;
+            const panel = document.getElementById('panelMangs');
+            const contenedorFilas = document.getElementById('contenedorFilasMangs');
+            
+            if (cantMangInput > 0) {
+                panel.style.display = 'block';
+                
+                // Si está vacío, generar filas
+                if (contenedorFilas.children.length === 0) {
+                    document.getElementById('cantTiposMang').value = 1;
+                    generarFilasPorTiposMang();
+                } else {
+                    actualizarContadorMangs();
+                }
+            } else {
+                panel.style.display = 'none';
+            }
+        }
+
+        function generarFilasPorTiposMang() {
+            let cantTipos = parseInt(document.getElementById('cantTiposMang').value) || 1;
+            if (cantTipos < 1) cantTipos = 1; 
+            if (cantTipos > 15) cantTipos = 15; 
+            
+            const contenedor = document.getElementById('contenedorFilasMangs');
+            const totalMang = parseInt(document.getElementById('mang').value) || 0;
+            
+            // Guardar valores anteriores si existen
+            const selectsActuales = Array.from(document.querySelectorAll('.select-tipo-mang-fila')).map(s => s.value);
+            const inputsActuales = Array.from(document.querySelectorAll('.input-cant-mang-fila')).map(i => i.value);
+            
+            contenedor.innerHTML = ''; // Limpiar
+            
+            const optionsHTML = TIPOS_MANG_CATALOGO.map(tipo => `<option value="${tipo}">`).join('');
+            
+            for (let i = 0; i < cantTipos; i++) {
+                const filaDiv = document.createElement('div');
+                filaDiv.className = 'fila-mang';
+                
+                let valorInput = inputsActuales[i] !== undefined ? inputsActuales[i] : "0";
+                let valorSelect = selectsActuales[i] || "";
+                
+                filaDiv.innerHTML = `
+                    <div style="font-weight: bold; color: #0c5460; width: 60px; font-size: 13px;">Item ${i+1}:</div>
+                    <input type="number" min="0" placeholder="0" class="input-cant-mang-fila" value="${valorInput}" onchange="actualizarContadorMangs()" onkeyup="actualizarContadorMangs()" onfocus="this.select()" onclick="this.select()">
+                    <input type="text" list="lista-mang-${i}" placeholder="Escriba o seleccione..." class="select-tipo-mang-fila" value="${valorSelect}" oninput="this.value = this.value.toUpperCase(); actualizarContadorMangs()" onfocus="this.select()" onclick="this.select()" style="flex: 1; padding: 8px; border: 2px solid #e0e0e0; border-radius: 6px; font-weight: bold; color: #333;">
+                    <datalist id="lista-mang-${i}">${optionsHTML}</datalist>
+                `;
+                
+                contenedor.appendChild(filaDiv);
+            }
+            
+            actualizarContadorMangs();
+        }
+
+        function actualizarContadorMangs() {
+            const cantTotalMang = parseInt(document.getElementById('mang').value) || 0;
+            const inputsFila = document.querySelectorAll('.input-cant-mang-fila');
+            const selectsFila = document.querySelectorAll('.select-tipo-mang-fila');
+            let asignadas = 0;
+            
+            inputsFila.forEach(inp => {
+                asignadas += (parseInt(inp.value) || 0);
+            });
+            
+            const contadorEl = document.getElementById('contadorMangs');
+            contadorEl.innerText = `${asignadas} / ${cantTotalMang} Asignadas`;
+            
+            if (asignadas === cantTotalMang && cantTotalMang > 0) {
+                contadorEl.classList.add('ok');
+            } else {
+                contadorEl.classList.remove('ok');
+            }
+            
+            sincronizarTodoElDetalle();
+        }
+
+
+        // ===========================================
+        // MÓDULO DE TUBOS DINÁMICOS (TUBO)
+        // ===========================================
+        function manejarCambioCantTubos() {
+            const cantTuboInput = parseInt(document.getElementById('tubo').value) || 0;
+            const panel = document.getElementById('panelTubos');
+            const contenedorFilas = document.getElementById('contenedorFilasTubos');
+            
+            if (cantTuboInput > 0) {
+                panel.style.display = 'block';
+                
+                // Si está vacío, generar filas
+                if (contenedorFilas.children.length === 0) {
+                    document.getElementById('cantTiposTubo').value = 1;
+                    generarFilasPorTiposTubo();
+                } else {
+                    actualizarContadorTubos();
+                }
+            } else {
+                panel.style.display = 'none';
+            }
+        }
+
+        function generarFilasPorTiposTubo() {
+            let cantTipos = parseInt(document.getElementById('cantTiposTubo').value) || 1;
+            if (cantTipos < 1) cantTipos = 1; 
+            if (cantTipos > 15) cantTipos = 15; 
+            
+            const contenedor = document.getElementById('contenedorFilasTubos');
+            const totalTubo = parseInt(document.getElementById('tubo').value) || 0;
+            
+            // Guardar valores anteriores si existen
+            const selectsActuales = Array.from(document.querySelectorAll('.select-tipo-tubo-fila')).map(s => s.value);
+            const inputsActuales = Array.from(document.querySelectorAll('.input-cant-tubo-fila')).map(i => i.value);
+            
+            contenedor.innerHTML = ''; // Limpiar
+            
+            // Cambiado HTML options
+            const optionsHTML = TIPOS_TUBO_CATALOGO.map(tipo => `<option value='${tipo}'>`).join('');
+            
+            for (let i = 0; i < cantTipos; i++) {
+                const filaDiv = document.createElement('div');
+                filaDiv.className = 'fila-tubo';
+                
+                let valorInput = inputsActuales[i] !== undefined ? inputsActuales[i] : "0";
+                let valorSelect = selectsActuales[i] || "";
+                
+                filaDiv.innerHTML = `
+                    <div style="font-weight: bold; color: #383d41; width: 60px; font-size: 13px;">Item ${i+1}:</div>
+                    <input type="number" min="0" placeholder="0" class="input-cant-tubo-fila" value="${valorInput}" onchange="actualizarContadorTubos()" onkeyup="actualizarContadorTubos()" onfocus="this.select()" onclick="this.select()">
+                    <input type="text" list="lista-tubo-${i}" placeholder="Escriba o seleccione..." class="select-tipo-tubo-fila" value="${valorSelect}" oninput="this.value = this.value.toUpperCase(); actualizarContadorTubos()" onfocus="this.select()" onclick="this.select()" style="flex: 1; padding: 8px; border: 2px solid #e0e0e0; border-radius: 6px; font-weight: bold; color: #333;">
+                    <datalist id="lista-tubo-${i}">${optionsHTML}</datalist>
+                `;
+                
+                contenedor.appendChild(filaDiv);
+            }
+            
+            actualizarContadorTubos();
+        }
+
+        function actualizarContadorTubos() {
+            const cantTotalTubo = parseInt(document.getElementById('tubo').value) || 0;
+            const inputsFila = document.querySelectorAll('.input-cant-tubo-fila');
+            const selectsFila = document.querySelectorAll('.select-tipo-tubo-fila');
+            let asignadas = 0;
+            
+            inputsFila.forEach(inp => {
+                asignadas += (parseInt(inp.value) || 0);
+            });
+            
+            const contadorEl = document.getElementById('contadorTubos');
+            contadorEl.innerText = `${asignadas} / ${cantTotalTubo} Asignados`;
+            
+            if (asignadas === cantTotalTubo && cantTotalTubo > 0) {
+                contadorEl.classList.add('ok');
+            } else {
+                contadorEl.classList.remove('ok');
+            }
+            
+            sincronizarTodoElDetalle();
+        }
+
+
+        // ===========================================
+        // MÓDULO DE BUGGYS DINÁMICOS (BUGGY)
+        // ===========================================
+        function manejarCambioCantBuggys() {
+            const cantBuggyInput = parseInt(document.getElementById('buggy').value) || 0;
+            const panel = document.getElementById('panelBuggys');
+            const contenedorFilas = document.getElementById('contenedorFilasBuggys');
+            
+            if (cantBuggyInput > 0) {
+                panel.style.display = 'block';
+                
+                // Si está vacío, generar filas
+                if (contenedorFilas.children.length === 0) {
+                    document.getElementById('cantTiposBuggy').value = 1;
+                    generarFilasPorTiposBuggy();
+                } else {
+                    actualizarContadorBuggys();
+                }
+            } else {
+                panel.style.display = 'none';
+            }
+        }
+
+        function generarFilasPorTiposBuggy() {
+            let cantTipos = parseInt(document.getElementById('cantTiposBuggy').value) || 1;
+            if (cantTipos < 1) cantTipos = 1; 
+            if (cantTipos > 15) cantTipos = 15; 
+            
+            const contenedor = document.getElementById('contenedorFilasBuggys');
+            const totalBuggy = parseInt(document.getElementById('buggy').value) || 0;
+            
+            // Guardar valores anteriores si existen
+            const selectsActuales = Array.from(document.querySelectorAll('.select-tipo-buggy-fila')).map(s => s.value);
+            const inputsActuales = Array.from(document.querySelectorAll('.input-cant-buggy-fila')).map(i => i.value);
+            
+            contenedor.innerHTML = ''; // Limpiar
+            
+            const optionsHTML = TIPOS_BUGGY_CATALOGO.map(tipo => `<option value='${tipo}'>`).join('');
+            
+            for (let i = 0; i < cantTipos; i++) {
+                const filaDiv = document.createElement('div');
+                filaDiv.className = 'fila-buggy';
+                
+                let valorInput = inputsActuales[i] !== undefined ? inputsActuales[i] : "0";
+                let valorSelect = selectsActuales[i] || "";
+                
+                filaDiv.innerHTML = `
+                    <div style="font-weight: bold; color: #d9480f; width: 60px; font-size: 13px;">Item ${i+1}:</div>
+                    <input type="number" min="0" placeholder="0" class="input-cant-buggy-fila" value="${valorInput}" onchange="actualizarContadorBuggys()" onkeyup="actualizarContadorBuggys()" onfocus="this.select()" onclick="this.select()">
+                    <input type="text" list="lista-buggy-${i}" placeholder="Escriba o seleccione..." class="select-tipo-buggy-fila" value="${valorSelect}" oninput="this.value = this.value.toUpperCase(); actualizarContadorBuggys()" onfocus="this.select()" onclick="this.select()" style="flex: 1; padding: 8px; border: 2px solid #e0e0e0; border-radius: 6px; font-weight: bold; color: #333;">
+                    <datalist id="lista-buggy-${i}">${optionsHTML}</datalist>
+                `;
+                
+                contenedor.appendChild(filaDiv);
+            }
+            
+            actualizarContadorBuggys();
+        }
+
+        function actualizarContadorBuggys() {
+            const cantTotalBuggy = parseInt(document.getElementById('buggy').value) || 0;
+            const inputsFila = document.querySelectorAll('.input-cant-buggy-fila');
+            const selectsFila = document.querySelectorAll('.select-tipo-buggy-fila');
+            let asignadas = 0;
+            
+            inputsFila.forEach(inp => {
+                asignadas += (parseInt(inp.value) || 0);
+            });
+            
+            const contadorEl = document.getElementById('contadorBuggys');
+            contadorEl.innerText = `${asignadas} / ${cantTotalBuggy} Asignados`;
+            
+            if (asignadas === cantTotalBuggy && cantTotalBuggy > 0) {
+                contadorEl.classList.add('ok');
+            } else {
+                contadorEl.classList.remove('ok');
+            }
+            
+            sincronizarTodoElDetalle();
+        }
+
+
+        // ===========================================
+        // MÓDULO DE OTROS DINÁMICOS (OTRO)
+        // ===========================================
+        function manejarCambioCantOtros() {
+            const cantOtroInput = parseInt(document.getElementById('otro').value) || 0;
+            const panel = document.getElementById('panelOtros');
+            const contenedorFilas = document.getElementById('contenedorFilasOtros');
+            
+            if (cantOtroInput > 0) {
+                panel.style.display = 'block';
+                
+                // Si está vacío, generar filas
+                if (contenedorFilas.children.length === 0) {
+                    document.getElementById('cantTiposOtro').value = 1;
+                    generarFilasPorTiposOtro();
+                } else {
+                    actualizarContadorOtros();
+                }
+            } else {
+                panel.style.display = 'none';
+            }
+        }
+
+        function generarFilasPorTiposOtro() {
+            let cantTipos = parseInt(document.getElementById('cantTiposOtro').value) || 1;
+            if (cantTipos < 1) cantTipos = 1; 
+            if (cantTipos > 15) cantTipos = 15; 
+            
+            const contenedor = document.getElementById('contenedorFilasOtros');
+            const totalOtro = parseInt(document.getElementById('otro').value) || 0;
+            
+            // Guardar valores anteriores si existen
+            const selectsActuales = Array.from(document.querySelectorAll('.select-tipo-otro-fila')).map(s => s.value);
+            const inputsActuales = Array.from(document.querySelectorAll('.input-cant-otro-fila')).map(i => i.value);
+            
+            contenedor.innerHTML = ''; // Limpiar
+            
+            const optionsHTML = TIPOS_OTRO_CATALOGO.map(tipo => `<option value='${tipo}'>`).join('');
+            
+            for (let i = 0; i < cantTipos; i++) {
+                const filaDiv = document.createElement('div');
+                filaDiv.className = 'fila-otro';
+                
+                let valorInput = inputsActuales[i] !== undefined ? inputsActuales[i] : "0";
+                let valorSelect = selectsActuales[i] || "";
+                
+                filaDiv.innerHTML = `
+                    <div style="font-weight: bold; color: #5f3dc4; width: 60px; font-size: 13px;">Item ${i+1}:</div>
+                    <input type="number" min="0" placeholder="0" class="input-cant-otro-fila" value="${valorInput}" onchange="actualizarContadorOtros()" onkeyup="actualizarContadorOtros()" onfocus="this.select()" onclick="this.select()">
+                    <input type="text" list="lista-otro-${i}" placeholder="Escriba o seleccione..." class="select-tipo-otro-fila" value="${valorSelect}" oninput="this.value = this.value.toUpperCase(); actualizarContadorOtros()" onfocus="this.select()" onclick="this.select()" style="flex: 1; padding: 8px; border: 2px solid #e0e0e0; border-radius: 6px; font-weight: bold; color: #333;">
+                    <datalist id="lista-otro-${i}">${optionsHTML}</datalist>
+                `;
+                
+                contenedor.appendChild(filaDiv);
+            }
+            
+            actualizarContadorOtros();
+        }
+
+        function actualizarContadorOtros() {
+            const cantTotalOtro = parseInt(document.getElementById('otro').value) || 0;
+            const inputsFila = document.querySelectorAll('.input-cant-otro-fila');
+            const selectsFila = document.querySelectorAll('.select-tipo-otro-fila');
+            let asignadas = 0;
+            
+            inputsFila.forEach(inp => {
+                asignadas += (parseInt(inp.value) || 0);
+            });
+            
+            const contadorEl = document.getElementById('contadorOtros');
+            contadorEl.innerText = `${asignadas} / ${cantTotalOtro} Asignados`;
+            
+            if (asignadas === cantTotalOtro && cantTotalOtro > 0) {
+                contadorEl.classList.add('ok');
+            } else {
+                contadorEl.classList.remove('ok');
+            }
+            
+            sincronizarTodoElDetalle();
+        }
+
+        
+        // Función complementaria combinada
+        function sincronizarDetallePanel() {
+            sincronizarTodoElDetalle();
+        }
+        
+        // ===========================================
+        // ENVÍO DE PEDIDOS
+        // ===========================================
+        async function manejarEnvio(e) {
+            e.preventDefault();
+            
+            const factura = document.getElementById('factura').value.trim();
+            const esta = document.getElementById('esta').value;
+            const cliente = document.getElementById('cliente').value.trim();
+            const rutaId = parseInt(document.getElementById('rutaSelect').value);
+            
+            // Validaciones básicas…
+            if (!rutaId) return mostrarError('Selecciona una ruta');
+            if (!factura) return mostrarError('Factura obligatoria');
+            if (!esta) return mostrarError('Estantería obligatoria');
+            if (!cliente) return mostrarError('Cliente obligatorio');
+            
+            // Validar si la factura ya existe
+            try {
+                const { data: facturaExistente, error: errorFactura } = await supabaseClient
+                    .from('pedidos')
+                    .select('factura')
+                    .eq('factura', factura)
+                    .limit(1);
+                
+                if (errorFactura) throw errorFactura;
+                
+                if (facturaExistente && facturaExistente.length > 0) {
+                    return mostrarError(`El número de factura ${factura} ya ha sido registrado.`);
+                }
+            } catch (err) {
+                console.error('Error validando factura:', err);
+                return mostrarError('Error al validar la factura en la base de datos.');
+            }
+            
+            // crédito o contado tienen al menos un valor
+            if (!validarValoresMonetarios()) {
+                return;
+            }
+            
+            // Validar unidades mínimas
+            const unidades = {
+                caja: parseInt(document.getElementById('caja').value) || 0,
+                bolsa: parseInt(document.getElementById('bolsa').value) || 0,
+                estopa: parseInt(document.getElementById('estopa').value) || 0,
+                lio: parseInt(document.getElementById('lio').value) || 0,
+                mang: parseInt(document.getElementById('mang').value) || 0,
+                tubo: parseInt(document.getElementById('tubo').value) || 0,
+                buggy: parseInt(document.getElementById('buggy').value) || 0,
+                otro: parseInt(document.getElementById('otro').value) || 0
+            };
+            
+            const totalUnidades = Object.values(unidades).reduce((a, b) => a + b, 0);
+            if (totalUnidades === 0) return mostrarError('Mínimo 1 unidad');
+
+            // Valida total asignado de líos si se desplegó el panel
+            if (unidades.lio > 0) {
+                const asignadosText = document.getElementById('contadorLios').innerText;
+                const asignados = parseInt(asignadosText.split(' / ')[0]) || 0;
+                if (asignados !== unidades.lio) {
+                    return mostrarError('Revisa el panel de Detalle de Líos: la cantidad asignada no coincide con el total de LÍOS.');
+                }
+                
+                // Valida que todos los selects de Líos tengan valor
+                const selectsFila = document.querySelectorAll('.select-tipo-lio-fila');
+                for (let sel of selectsFila) {
+                    if (!sel.value) {
+                         return mostrarError('Por favor selecciona el Tipo de Lío en todas las filas del panel.');
+                    }
+                }
+            }
+
+            // Valida total asignado de mangueras si se desplegó el panel
+            if (unidades.mang > 0) {
+                const asignadosTextM = document.getElementById('contadorMangs').innerText;
+                const asignadosM = parseInt(asignadosTextM.split(' / ')[0]) || 0;
+                if (asignadosM !== unidades.mang) {
+                    return mostrarError('Revisa el panel de Detalle de Mangueras: la cantidad asignada no coincide con el total de MANG.');
+                }
+                
+                // Valida que todos los selects de Mang tengan valor
+                const selectsFilaM = document.querySelectorAll('.select-tipo-mang-fila');
+                for (let sel of selectsFilaM) {
+                    if (!sel.value) {
+                         return mostrarError('Por favor selecciona el Tipo de Manguera en todas las filas del panel.');
+                    }
+                }
+            }
+
+            // Valida total asignado de tubos si se desplegó el panel
+            if (unidades.tubo > 0) {
+                const asignadosTextT = document.getElementById('contadorTubos').innerText;
+                const asignadosT = parseInt(asignadosTextT.split(' / ')[0]) || 0;
+                if (asignadosT !== unidades.tubo) {
+                    return mostrarError('Revisa el panel de Detalle de Tubos: la cantidad asignada no coincide con el total de TUBO.');
+                }
+                
+                // Valida que todos los selects de Tubo tengan valor
+                const selectsFilaT = document.querySelectorAll('.select-tipo-tubo-fila');
+                for (let sel of selectsFilaT) {
+                    if (!sel.value) {
+                         return mostrarError('Por favor selecciona el Tipo de Tubo en todas las filas del panel.');
+                    }
+                }
+            }
+
+            // Valida total asignado de buggys si se desplegó el panel
+            if (unidades.buggy > 0) {
+                const asignadosTextB = document.getElementById('contadorBuggys').innerText;
+                const asignadosB = parseInt(asignadosTextB.split(' / ')[0]) || 0;
+                if (asignadosB !== unidades.buggy) {
+                    return mostrarError('Revisa el panel de Detalle de Buggys: la cantidad asignada no coincide con el total de BUGGY.');
+                }
+                
+                // Valida que todos los selects de Buggy tengan valor
+                const selectsFilaB = document.querySelectorAll('.select-tipo-buggy-fila');
+                for (let sel of selectsFilaB) {
+                    if (!sel.value) {
+                         return mostrarError('Por favor selecciona el Tipo de Buggy en todas las filas del panel.');
+                    }
+                }
+            }
+
+            // Valida total asignado de otros si se desplegó el panel
+            if (unidades.otro > 0) {
+                const asignadosTextO = document.getElementById('contadorOtros').innerText;
+                const asignadosO = parseInt(asignadosTextO.split(' / ')[0]) || 0;
+                if (asignadosO !== unidades.otro) {
+                    return mostrarError('Revisa el panel de Detalle de Otros: la cantidad asignada no coincide con el total de OTRO.');
+                }
+                
+                // Valida que todos los selects de Otros tengan valor
+                const selectsFilaO = document.querySelectorAll('.select-tipo-otro-fila');
+                for (let sel of selectsFilaO) {
+                    if (!sel.value) {
+                         return mostrarError('Por favor selecciona la descripción en todas las filas del panel OTROS.');
+                    }
+                }
+            }
+            
+            // Ya no hay items especiales "sueltos". Todas las unidades (LIO, MANG, TUBO, BUGGY, OTRO)
+            // tienen sus propios paneles con autocompletado rígido hacia el detalle.
+            // Para "CAJA", "BOLSA" y "ESTOPA" no hay regla obligada de escribirlas en detalle.
+            // Asi que podemos eliminar la validación libre.
+            
+            // resto de la función: comprobación de cliente y envío…
+            // Verificar si el cliente existe
+            const clienteUpper = cliente.toUpperCase();
+            const existe = todosLosClientes.includes(clienteUpper);
+            
+            if (existe) {
+                await enviarPedido(clienteUpper);
+            } else {
+                clientePendiente = cliente;
+                rutaPendiente = rutaId;
+                document.getElementById('clienteNuevoTexto').innerHTML = `<strong>${cliente}</strong>`;
+                document.getElementById('nuevoClienteModal').style.display = 'block';
+            }
+        }
+        
+        window.agregarClienteNuevo = async function() {
+            if (!clientePendiente || !rutaPendiente) return;
+            
+            try {
+                const { error } = await supabaseClient
+                    .from('clientes_por_ruta')
+                    .insert([{
+                        ruta_id: rutaPendiente,
+                        nombre_completo: clientePendiente.toUpperCase()
+                    }]);
+                
+                if (error) throw error;
+                
+                todosLosClientes.push(clientePendiente.toUpperCase());
+                await enviarPedido(clientePendiente.toUpperCase());
+                cerrarModal();
+                
+            } catch (error) {
+                console.error('Error:', error);
+                mostrarError('Error al agregar cliente');
+            }
+        };
+        
+        window.cerrarModal = function() {
+            document.getElementById('nuevoClienteModal').style.display = 'none';
+            clientePendiente = null;
+            rutaPendiente = null;
+        };
+        
+        async function enviarPedido(clienteNombre) {
+            const pedido = {
+                ruta_id: parseInt(document.getElementById('rutaSelect').value),
+                factura: document.getElementById('factura').value.trim(),
+                esta: document.getElementById('esta').value,
+                cliente_nombre: clienteNombre,
+                credito: obtenerValorMonetario(document.getElementById('credito')),
+                contado: obtenerValorMonetario(document.getElementById('contado')),
+                caja: parseInt(document.getElementById('caja').value) || 0,
+                bolsa: parseInt(document.getElementById('bolsa').value) || 0,
+                estopa: parseInt(document.getElementById('estopa').value) || 0,
+                lio: parseInt(document.getElementById('lio').value) || 0,
+                mang: parseInt(document.getElementById('mang').value) || 0,
+                tubo: parseInt(document.getElementById('tubo').value) || 0,
+                buggy: parseInt(document.getElementById('buggy').value) || 0,
+                otro: parseInt(document.getElementById('otro').value) || 0,
+                detalle_empaque: document.getElementById('detalle').value.trim(),
+                fecha_pedido: new Date().toISOString().split('T')[0]
+            };
+            
+            try {
+                const { error } = await supabaseClient
+                    .from('pedidos')
+                    .insert([pedido]);
+                
+                if (error) throw error;
+                
+                // Limpiar formulario
+                document.getElementById('factura').value = '';
+                document.getElementById('cliente').value = '';
+                document.getElementById('credito').value = '0';
+                document.getElementById('contado').value = '0';
+                document.getElementById('caja').value = '0';
+                document.getElementById('bolsa').value = '0';
+                document.getElementById('estopa').value = '0';
+                document.getElementById('lio').value = '0';
+                document.getElementById('mang').value = '0';
+                document.getElementById('tubo').value = '0';
+                document.getElementById('buggy').value = '0';
+                document.getElementById('otro').value = '0';
+                document.getElementById('detalle').value = '';
+                document.getElementById('esta').value = '';
+                
+                // Limpiar panel de líos
+                if(document.getElementById('cantTiposLio')) document.getElementById('cantTiposLio').value = "1";
+                document.getElementById('contenedorFilasLios').innerHTML = '';
+                document.getElementById('panelLios').style.display = 'none';
+                actualizarContadorLios();
+
+                // Limpiar panel de mangueras
+                if(document.getElementById('cantTiposMang')) document.getElementById('cantTiposMang').value = "1";
+                document.getElementById('contenedorFilasMangs').innerHTML = '';
+                document.getElementById('panelMangs').style.display = 'none';
+                actualizarContadorMangs();
+                
+                // Limpiar panel de tubos
+                if(document.getElementById('cantTiposTubo')) document.getElementById('cantTiposTubo').value = "1";
+                document.getElementById('contenedorFilasTubos').innerHTML = '';
+                document.getElementById('panelTubos').style.display = 'none';
+                actualizarContadorTubos();
+                
+                // Limpiar panel de buggys
+                if(document.getElementById('cantTiposBuggy')) document.getElementById('cantTiposBuggy').value = "1";
+                document.getElementById('contenedorFilasBuggys').innerHTML = '';
+                document.getElementById('panelBuggys').style.display = 'none';
+                actualizarContadorBuggys();
+                
+                // Limpiar panel de otros
+                if(document.getElementById('cantTiposOtro')) document.getElementById('cantTiposOtro').value = "1";
+                document.getElementById('contenedorFilasOtros').innerHTML = '';
+                document.getElementById('panelOtros').style.display = 'none';
+                actualizarContadorOtros();
+                
+                // Actualizar contador
+                document.getElementById('nombreCounter').innerText = '0/35';
+                actualizarVistaPrevia();
+                
+                // Limpiamos la visibilidad estática temporalmente
+                ['panelLios', 'panelMangs', 'panelTubos', 'panelBuggys', 'panelOtros'].forEach(id => {
+                    document.getElementById(id).style.display = 'none';
+                });
+                
+                mostrarSuccess('✅ Pedido guardado');
+                
+                // 📈 REGISTRAR ACTIVIDAD PARA EL RANKING
+                registrarActividad(pedido);
+                
+            } catch (error) {
+                console.error('Error al guardar:', error);
+                mostrarError('Error al guardar');
+            }
+        }
+        
+        // ===========================================
+        // FUNCIONES DE UTILIDAD
+        // ===========================================
+        function obtenerValorMonetario(input) {
+            return parseInt(input.value.replace(/[^0-9]/g, '')) || 0;
+        }
+
+        // ===========================================
+        // REGISTRO DE ACTIVIDAD PARA EL RANKING
+        // ===========================================
+        async function registrarActividad(pedido) {
+            if (!usuarioActual || !usuarioActual.id) {
+                console.warn('⚠️ No se puede registrar actividad: Usuario no identificado');
+                return;
+            }
+
+            const empacadorId = usuarioActual.id;
+            const fecha = new Date().toISOString().split('T')[0];
+            const unidades = (pedido.caja || 0) + (pedido.bolsa || 0) + (pedido.estopa || 0) + 
+                             (pedido.lio || 0) + (pedido.mang || 0) + (pedido.tubo || 0) + 
+                             (pedido.buggy || 0) + (pedido.otro || 0);
+            const valor = (pedido.credito || 0) + (pedido.contado || 0);
+
+            try {
+                // Usamos la potencia de Supabase: UPSERT con una función RPC o lógica manual
+                // Como queremos "sumar" a lo existente, primero buscamos
+                const { data, error } = await supabaseClient
+                    .from('actividad_empacadores')
+                    .select('*')
+                    .eq('empacador_id', empacadorId)
+                    .eq('fecha', fecha)
+                    .single();
+
+                if (error && error.code !== 'PGRST116') throw error;
+
+                if (data) {
+                    // ACTUALIZAR (Sumar a lo existente)
+                    await supabaseClient
+                        .from('actividad_empacadores')
+                        .update({
+                            pedidos: data.pedidos + 1,
+                            unidades: data.unidades + unidades,
+                            valor_total: parseFloat(data.valor_total) + valor
+                        })
+                        .eq('id', data.id);
+                } else {
+                    // INSERTAR NUEVO DÍA
+                    await supabaseClient
+                        .from('actividad_empacadores')
+                        .insert([{
+                            empacador_id: empacadorId,
+                            fecha: fecha,
+                            pedidos: 1,
+                            unidades: unidades,
+                            valor_total: valor
+                        }]);
+                }
+                console.log('📈 Métricas de rendimiento actualizadas');
+            } catch (err) {
+                console.error('❌ Error al registrar actividad:', err);
+            }
+        }
+
+        // nueva función de validación solicitada
+    // ...existing code...
+// ===========================================
+// AGRUPAR DETALLE DE EMPAQUE - VERSIÓN CORREGIDA
+// ===========================================
+function agruparDetalle(itemsArray) {
+    console.log('🔄 Agrupando detalles:', itemsArray);
+    
+    const mapaItems = new Map();
+    
+    // Procesar cada detalle
+    itemsArray.forEach(detalle => {
+        if (!detalle || detalle.trim() === '') return;
+        
+        // Separar por comas y limpiar
+        const items = detalle.split(',').map(i => i.trim()).filter(i => i);
+        
+        items.forEach(item => {
+            // Buscar el patrón "CANTIDAD DESCRIPCIÓN"
+            const match = item.match(/^(\d+)\s+(.+)$/);
+            
+            if (match) {
+                const cantidad = parseInt(match[1], 10);
+                let descripcion = match[2].trim();
+                
+                // NORMALIZAR: eliminar números sueltos al final (como 4")
+                descripcion = descripcion.replace(/\s+\d+"$/, ''); // Elimina " 4"" al final
+                descripcion = descripcion.replace(/\s+\d+$/, '');  // Elimina números al final
+                
+                // Crear una clave normalizada
+                const key = descripcion
+                    .toLowerCase()
+                    .replace(/\s+/g, ' ')  // Unificar espacios
+                    .replace(/[^a-z0-9\s]/g, '') // Eliminar caracteres especiales
+                    .trim();
+                
+                if (mapaItems.has(key)) {
+                    // Sumar cantidades
+                    const existente = mapaItems.get(key);
+                    existente.cantidad += cantidad;
+                    mapaItems.set(key, existente);
+                } else {
+                    // Nuevo item
+                    mapaItems.set(key, {
+                        cantidad: cantidad,
+                        descripcionOriginal: descripcion
+                    });
+                }
+            } else {
+                // Si no tiene formato número, lo ignoramos o tratamos como item único
+                console.log('⚠️ Item sin formato numérico:', item);
+            }
+        });
+    });
+    
+    // Convertir mapa a array y ordenar
+    const itemsAgrupados = Array.from(mapaItems.entries())
+        .map(([key, valor]) => {
+            return `${valor.cantidad} ${valor.descripcionOriginal}`;
+        })
+        .sort((a, b) => a.localeCompare(b));
+    
+    console.log('✅ Items agrupados:', itemsAgrupados);
+    return itemsAgrupados.join(', ');
+}
+
+        function mostrarError(msg) {
+            const el = document.getElementById('errorMessage');
+            el.innerHTML = `❌ ${msg}`;
+            el.style.display = 'block';
+            // Scroll arriba para que sea muy visible
+            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            setTimeout(() => el.style.display = 'none', 5000);
+        }
+        
+        function mostrarSuccess(msg) {
+            const el = document.getElementById('successMessage');
+            el.innerHTML = `✅ ${msg}`;
+            el.style.display = 'block';
+            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            setTimeout(() => el.style.display = 'none', 5000);
+        }
+    </script>
+</body>
+</html>

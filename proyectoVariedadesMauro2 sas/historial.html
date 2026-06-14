@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAURO SAS - Historial de Rutas</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+        }
+
+        /* ===== TOP BAR ===== */
+        .top-bar {
+            background-color: #222;
+            color: white;
+            padding: 8px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            border-bottom: 3px solid #d32f2f;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .contact-info,
+        .hours-info {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        /* ===== HEADER ===== */
+        .main-header {
+            background-color: white;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo {
+            background: linear-gradient(135deg, #d32f2f 0%, #b71c1c 100%);
+            color: white;
+            font-size: 28px;
+            font-weight: 800;
+            padding: 10px 20px;
+            border-radius: 8px 0 0 8px;
+            letter-spacing: 2px;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo span {
+            font-size: 14px;
+            font-weight: 400;
+            display: block;
+            line-height: 1.2;
+        }
+
+        .logo-sub {
+            background-color: #ffc107;
+            color: #222;
+            padding: 10px 15px;
+            border-radius: 0 8px 8px 0;
+            font-weight: 600;
+            font-size: 14px;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .user-name {
+            font-weight: 600;
+            color: #d32f2f;
+        }
+
+        .btn-volver {
+            background: #17a2b8;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .btn-volver:hover {
+            background: #138496;
+            transform: translateY(-2px);
+        }
+
+        .btn-logout {
+            background: #d32f2f;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-logout:hover {
+            background: #b71c1c;
+            transform: translateY(-2px);
+        }
+
+        /* ===== TITULO SECCION ===== */
+        .section-title {
+            background: linear-gradient(135deg, #d32f2f 0%, #b71c1c 100%);
+            color: white;
+            padding: 15px 40px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title h2 {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        /* ===== CONTENEDOR PRINCIPAL ===== */
+        .system-container {
+            background: white;
+            margin: 25px 40px;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        /* ===== FILTROS ===== */
+        .filtros {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            border-left: 4px solid #d32f2f;
+        }
+
+        .filtro-item {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .filtro-item label {
+            font-size: 12px;
+            font-weight: 700;
+            color: #555;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .filtro-item input,
+        .filtro-item select {
+            padding: 9px 14px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.2s;
+            background: white;
+        }
+
+        .filtro-item input:focus,
+        .filtro-item select:focus {
+            outline: none;
+            border-color: #d32f2f;
+        }
+
+        .filtro-actions {
+            display: flex;
+            gap: 10px;
+            align-items: flex-end;
+        }
+
+        .btn-filtro {
+            padding: 9px 22px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 13px;
+            transition: all 0.2s;
+        }
+
+        .btn-filtro-buscar {
+            background: #d32f2f;
+            color: white;
+        }
+
+        .btn-filtro-buscar:hover {
+            background: #b71c1c;
+            transform: translateY(-2px);
+        }
+
+        .btn-filtro-limpiar {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-filtro-limpiar:hover {
+            background: #545b62;
+            transform: translateY(-2px);
+        }
+
+        .btn-mes {
+            background: #ffc107;
+            color: #222;
+            font-size: 11px;
+            padding: 5px 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 700;
+            margin-top: 5px;
+            transition: all 0.2s;
+        }
+
+        .btn-mes:hover {
+            background: #e0ac00;
+        }
+
+        /* ===== PAGINACIÓN ===== */
+        .paginacion {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-top: 40px;
+            padding: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn-pag {
+            padding: 10px 18px;
+            border: 1px solid #ddd;
+            background: white;
+            color: #555;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+            font-size: 14px;
+        }
+
+        .btn-pag:hover:not(:disabled) {
+            background: #f0f0f0;
+            border-color: #d32f2f;
+            color: #d32f2f;
+        }
+
+        .btn-pag.activo {
+            background: #d32f2f;
+            color: white;
+            border-color: #d32f2f;
+        }
+
+        .btn-pag:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            background: #eee;
+        }
+
+        .pag-info {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 20px;
+            text-align: center;
+            width: 100%;
+        }
+
+        /* ===== RESUMEN ===== */
+        .resumen-card {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .resumen-item {
+            background: linear-gradient(135deg, #ffc107 0%, #ffb300 100%);
+            padding: 18px 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(255, 193, 7, 0.3);
+        }
+
+        .resumen-valor {
+            font-size: 28px;
+            font-weight: 800;
+            color: #222;
+            line-height: 1;
+        }
+
+        .resumen-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: #555;
+            text-transform: uppercase;
+            margin-top: 5px;
+            letter-spacing: 0.5px;
+        }
+
+        /* ===== GRID DE TARJETAS ===== */
+        .historial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 20px;
+        }
+
+        .historial-card {
+            background: white;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            border: 1px solid #eee;
+            transition: all 0.25s;
+            cursor: pointer;
+        }
+
+        .historial-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, #d32f2f 0%, #b71c1c 100%);
+            color: white;
+            padding: 16px 20px;
+        }
+
+        .card-header h3 {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .card-header .fecha {
+            font-size: 13px;
+            opacity: 0.85;
+        }
+
+        .card-body {
+            padding: 16px 20px;
+        }
+
+        .card-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-valor {
+            font-size: 22px;
+            font-weight: 800;
+            color: #d32f2f;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 10px;
+            color: #888;
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-top: 3px;
+        }
+
+        .card-valor-total {
+            text-align: center;
+            font-size: 18px;
+            font-weight: 700;
+            color: #222;
+            margin-bottom: 8px;
+        }
+
+        .card-entregado {
+            text-align: center;
+            font-size: 12px;
+            color: #888;
+        }
+
+        .card-footer {
+            padding: 12px 20px;
+            background: #f8f9fa;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .badge-ruta {
+            background: #ffc107;
+            color: #222;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .btn-ver {
+            background: #17a2b8;
+            color: white;
+            border: none;
+            padding: 7px 18px;
+            border-radius: 20px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.2s;
+        }
+
+        .btn-ver:hover {
+            background: #138496;
+        }
+
+        /* ===== MODAL ===== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(3px);
+        }
+
+        .modal-box {
+            background: white;
+            margin: 2% auto;
+            border-radius: 16px;
+            width: 97%;
+            max-width: 1500px;
+            max-height: 94vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            border-top: 6px solid #d32f2f;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .modal-top {
+            position: sticky;
+            top: 0;
+            background: white;
+            padding: 18px 28px 14px;
+            border-bottom: 2px solid #ffc107;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        .modal-top h2 {
+            color: #d32f2f;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .modal-top-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn-imprimir {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 13px;
+            transition: all 0.2s;
+        }
+
+        .btn-imprimir:hover {
+            background: #218838;
+            transform: translateY(-2px);
+        }
+
+        .modal-close {
+            font-size: 32px;
+            font-weight: 300;
+            color: #999;
+            cursor: pointer;
+            line-height: 1;
+            transition: color 0.2s;
+            padding: 0 4px;
+        }
+
+        .modal-close:hover {
+            color: #d32f2f;
+        }
+
+        .modal-cuerpo {
+            padding: 24px 28px;
+        }
+
+        /* ===== TABLA DEL MODAL ===== */
+        .tabla-clientes {
+            overflow-x: auto;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .tabla-clientes table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        .tabla-clientes thead tr {
+            background-color: #d32f2f;
+            color: white;
+        }
+
+        .tabla-clientes th {
+            background-color: #d32f2f;
+            color: white;
+            padding: 12px 8px;
+            text-align: center;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        .tabla-clientes td {
+            padding: 8px 5px;
+            border-bottom: 1px solid #eee;
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        .tabla-clientes tbody tr:hover {
+            background-color: #fff9e6;
+        }
+
+        /* ===== TABLA RESUMEN EN MODAL ===== */
+        .resumen-modal {
+            background: white;
+            border: 2px solid #ffc107;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .resumen-modal table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .resumen-modal thead tr {
+            background-color: #ffc107;
+        }
+
+        .resumen-modal th {
+            padding: 12px;
+            text-align: center;
+            font-weight: 700;
+            color: #222;
+            font-size: 13px;
+        }
+
+        .resumen-modal td {
+            padding: 14px;
+            text-align: center;
+            font-size: 20px;
+            font-weight: 800;
+            color: #d32f2f;
+            border-right: 1px solid #eee;
+        }
+
+        .resumen-modal td:last-child {
+            border-right: none;
+        }
+
+        /* ===== LOADING ===== */
+        .loading-wrap {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 60px 20px;
+            color: #888;
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 36px;
+            height: 36px;
+            border: 4px solid rgba(211, 47, 47, 0.2);
+            border-radius: 50%;
+            border-top-color: #d32f2f;
+            animation: spin 0.8s linear infinite;
+            margin-bottom: 12px;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+
+            .top-bar,
+            .main-header,
+            .system-container {
+                padding: 10px 20px;
+            }
+
+            .system-container {
+                margin: 10px 15px;
+            }
+
+            .filtros {
+                flex-direction: column;
+            }
+
+            .historial-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-box {
+                margin: 0;
+                border-radius: 0;
+                width: 100%;
+                max-height: 100vh;
+            }
+        }
+    </style>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/auth.js"></script>
+</head>
+
+<body>
+
+    <!-- TOP BAR -->
+    <div class="top-bar">
+        <div class="contact-info">
+            <span>📍 Carrera 8 # 18 - 45</span>
+            <span>📞 314 219 2063</span>
+        </div>
+        <div class="hours-info">
+            <span>🕒 Lun - Vie: 8:00 am - 6:00 pm</span>
+            <span>🕒 Sáb: 8:00 am - 3:00 pm</span>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <div class="main-header">
+        <div class="logo-container">
+            <div class="logo">
+                MAURO
+                <span>DESDE HACE MÁS DE 35 AÑOS</span>
+            </div>
+            <div class="logo-sub">SU MEJOR ALIADO </div>
+            <div class="logo-sub">Y RECUERDA QUE CON MAURO CRECEMOS JUNTOS </div>
+        </div>
+        <div class="user-info">
+            <span class="user-name" id="userNameDisplay"></span>
+            <a href="master.html" class="btn-volver">⬅ VOLVER AL PANEL</a>
+            <button class="btn-logout" onclick="cerrarSesion()">SALIR</button>
+        </div>
+    </div>
+
+    <!-- TITULO -->
+    <div class="section-title">
+        <h2>📜 HISTORIAL DE RUTAS ENTREGADAS</h2>
+    </div>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <div class="system-container">
+
+        <!-- FILTROS -->
+        <div class="filtros">
+            <div class="filtro-item">
+                <label>📅 Seleccionar Mes</label>
+                <input type="month" id="mesFiltro" onchange="actualizarFechasPorMes()">
+                <div style="display:flex; gap:5px;">
+                    <button class="btn-mes" onclick="irMesActual()">MES ACTUAL</button>
+                    <button class="btn-mes" onclick="irMesAnterior()">MES ANTERIOR</button>
+                </div>
+            </div>
+            <div class="filtro-item" style="display:none;"> <!-- Ocultos pero funcionales para la consulta -->
+                <input type="date" id="fechaInicio">
+                <input type="date" id="fechaFin">
+            </div>
+            <div class="filtro-item">
+                <label>📋 Ruta</label>
+                <select id="rutaFiltro" onchange="buscarNueva()">
+                    <option value="">Todas las rutas</option>
+                    <option value="1">JAMUNDÍ</option>
+                    <option value="2">NORTE DEL VALLE</option>
+                    <option value="3">PALMIRA</option>
+                    <option value="4">POPAYÁN CIUDAD</option>
+                    <option value="5">POPAYÁN PUEBLOS</option>
+                    <option value="6">TULUÁ</option>
+                    <option value="7">TULUÁ / BUGALAGRANDE</option>
+                    <option value="8">YUMBO</option>
+                    <option value="9">DARIÉN</option>
+                    <option value="10">DAGUA</option>
+                    <option value="11">CANDELARIA</option>
+                    <option value="12">CARTAGO</option>
+                    <option value="13">CALI</option>
+                    <option value="14">BUGA</option>
+                    <option value="15">BUENAVENTURA</option>
+                </select>
+            </div>
+            <div class="filtro-item">
+                <label>🚚 Conductor</label>
+                <select id="conductorFiltro" onchange="buscarNueva()">
+                    <option value="">Todos los conductores</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- RESUMEN -->
+        <div class="resumen-card">
+            <div class="resumen-item">
+                <div class="resumen-valor" id="totalRutas">0</div>
+                <div class="resumen-label">Rutas</div>
+            </div>
+            <div class="resumen-item">
+                <div class="resumen-valor" id="totalClientes">0</div>
+                <div class="resumen-label">Clientes</div>
+            </div>
+            <div class="resumen-item">
+                <div class="resumen-valor" id="totalFacturas">0</div>
+                <div class="resumen-label">Facturas</div>
+            </div>
+            <div class="resumen-item">
+                <div class="resumen-valor" id="totalUnidades">0</div>
+                <div class="resumen-label">Unidades</div>
+            </div>
+            <div class="resumen-item">
+                <div class="resumen-valor" id="totalValor">$0</div>
+                <div class="resumen-label">Valor Total</div>
+            </div>
+        </div>
+
+        <!-- GRID DE TARJETAS -->
+        <div id="historialGrid" class="historial-grid">
+            <div class="loading-wrap">
+                <div class="spinner"></div>
+                <p>Cargando historial...</p>
+            </div>
+        </div>
+
+        <!-- PAGINACIÓN -->
+        <div id="paginacionContainer" class="paginacion"></div>
+
+    </div>
+
+    <!-- MODAL DE DETALLE -->
+    <div id="modalOverlay" class="modal-overlay" onclick="cerrarModalClick(event)">
+        <div class="modal-box">
+            <div class="modal-top">
+                <h2>📋 DETALLE DE LA RUTA</h2>
+                <div class="modal-top-actions">
+                    <button class="btn-imprimir" onclick="imprimirDetalle()">🖨 IMPRIMIR</button>
+                    <span class="modal-close" onclick="cerrarModal()">&times;</span>
+                </div>
+            </div>
+            <div class="modal-cuerpo" id="modalCuerpo"></div>
+        </div>
+    </div>
+
+    <script>
+        // =================================
+        // VARIABLES GLOBALES
+        // =================================
+        let usuarioActual = null;
+        let paginaActual = 1;
+        const registrosPorPagina = 20;
+        let totalRegistros = 0;
+
+        // =================================
+        // INICIALIZACIÓN
+        // =================================
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                usuarioActual = await verificarAcceso(['master', 'admin']);
+                if (!usuarioActual) return;
+
+                document.getElementById('userNameDisplay').textContent = usuarioActual.nombre;
+
+                // Por defecto el mes actual
+                await cargarConductores();
+                irMesActual();
+
+            } catch (e) {
+                console.error('Error init:', e);
+            }
+        });
+
+        function irMesActual() {
+            const hoy = new Date();
+            const mes = (hoy.getMonth() + 1).toString().padStart(2, '0');
+            const valor = `${hoy.getFullYear()}-${mes}`;
+            document.getElementById('mesFiltro').value = valor;
+            actualizarFechasPorMes();
+            buscarNueva();
+        }
+
+        function irMesAnterior() {
+            const hoy = new Date();
+            hoy.setMonth(hoy.getMonth() - 1);
+            const mes = (hoy.getMonth() + 1).toString().padStart(2, '0');
+            const valor = `${hoy.getFullYear()}-${mes}`;
+            document.getElementById('mesFiltro').value = valor;
+            actualizarFechasPorMes();
+            buscarNueva();
+        }
+
+        function actualizarFechasPorMes() {
+            const mesVal = document.getElementById('mesFiltro').value;
+            if (!mesVal) return;
+
+            const [year, month] = mesVal.split('-').map(Number);
+            const primerDia = new Date(year, month - 1, 1);
+            const ultimoDia = new Date(year, month, 0);
+
+            document.getElementById('fechaInicio').value = formatFechaLocal(primerDia);
+            document.getElementById('fechaFin').value = formatFechaLocal(ultimoDia);
+
+            buscarNueva(); // Filtrar automáticamente al cambiar mes
+        }
+
+        function formatFechaLocal(date) {
+            const y = date.getFullYear();
+            const m = (date.getMonth() + 1).toString().padStart(2, '0');
+            const d = date.getDate().toString().padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        function buscarNueva() {
+            paginaActual = 1;
+            cargarHistorial();
+        }
+
+        // =================================
+        // CARGAR HISTORIAL
+        // =================================
+        async function cargarHistorial() {
+            const grid = document.getElementById('historialGrid');
+            const pagContainer = document.getElementById('paginacionContainer');
+            const inicio = document.getElementById('fechaInicio').value;
+            const fin = document.getElementById('fechaFin').value;
+            const rutaId = document.getElementById('rutaFiltro').value;
+            const conductorId = document.getElementById('conductorFiltro').value;
+
+            grid.innerHTML = `<div class="loading-wrap"><div class="spinner"></div><p>Cargando historial...</p></div>`;
+            pagContainer.innerHTML = '';
+
+            try {
+                // 1. OBTENER CONTEO TOTAL
+                let queryCount = supabaseClient
+                    .from('rutas_asignadas')
+                    .select('*', { count: 'exact', head: true })
+                    .eq('estado', 'COMPLETADO');
+
+                if (inicio) queryCount = queryCount.gte('fecha_historial_llegada', inicio + 'T00:00:00');
+                if (fin) queryCount = queryCount.lte('fecha_historial_llegada', fin + 'T23:59:59');
+                if (rutaId) queryCount = queryCount.eq('ruta_id', parseInt(rutaId));
+                if (conductorId) queryCount = queryCount.eq('conductor_id', parseInt(conductorId));
+
+                const { count, error: countError } = await queryCount;
+                if (countError) throw countError;
+
+                totalRegistros = count || 0;
+
+                if (totalRegistros === 0) {
+                    grid.innerHTML = `<div class="loading-wrap"><h3>📭 Sin resultados</h3><p>No hay rutas completadas para el periodo seleccionado.</p></div>`;
+                    actualizarResumen([]);
+                    return;
+                }
+
+                // 2. OBTENER DATOS PAGINADOS
+                const from = (paginaActual - 1) * registrosPorPagina;
+                const to = from + registrosPorPagina - 1;
+
+                let queryData = supabaseClient
+                    .from('rutas_asignadas')
+                    .select('*, conductores(nombre)')
+                    .eq('estado', 'COMPLETADO')
+                    .order('fecha_historial_llegada', { ascending: false })
+                    .range(from, to);
+
+                if (inicio) queryData = queryData.gte('fecha_historial_llegada', inicio + 'T00:00:00');
+                if (fin) queryData = queryData.lte('fecha_historial_llegada', fin + 'T23:59:59');
+                if (rutaId) queryData = queryData.eq('ruta_id', parseInt(rutaId));
+                if (conductorId) queryData = queryData.eq('conductor_id', parseInt(conductorId));
+
+                const { data: historial, error: dataError } = await queryData;
+                if (dataError) throw dataError;
+
+                // 3. ACTUALIZAR UI
+                renderizarTarjetas(historial || []);
+                renderizarPaginacion();
+
+                // Para el resumen promediamos/sumamos solo si cargamos un conjunto relevante
+                await actualizarResumenTotal(inicio, fin, rutaId, conductorId);
+
+            } catch (e) {
+                console.error('Error cargando historial:', e);
+                grid.innerHTML = `<div class="loading-wrap" style="color:#d32f2f;">❌ Error al cargar el historial: ${e.message}</div>`;
+            }
+        }
+
+        // Consulta de resumen para el periodo completo (independiente de paginación)
+        async function actualizarResumenTotal(inicio, fin, rutaId, conductorId) {
+            try {
+                let query = supabaseClient
+                    .from('rutas_asignadas')
+                    .select('historial_salida, historial_llegada')
+                    .eq('estado', 'COMPLETADO');
+
+                if (inicio) query = query.gte('fecha_historial_llegada', inicio + 'T00:00:00');
+                if (fin) query = query.lte('fecha_historial_llegada', fin + 'T23:59:59');
+                if (rutaId) query = query.eq('ruta_id', parseInt(rutaId));
+                if (conductorId) query = query.eq('conductor_id', parseInt(conductorId));
+
+                const { data, error } = await query;
+                if (error) throw error;
+
+                actualizarResumen(data || []);
+
+            } catch (e) {
+                console.error('Error resumen total:', e);
+            }
+        }
+
+        function actualizarResumen(historial) {
+            let rutas = historial.length;
+            let clientes = 0, facturas = 0, unidades = 0, valor = 0;
+
+            historial.forEach(h => {
+                const salida = h.historial_salida?.clientes || [];
+                clientes += salida.length;
+                salida.forEach(c => {
+                    facturas += (c.facturas || []).length;
+                    unidades += (c.total_caja || 0) + (c.total_bolsa || 0) + (c.total_lio || 0);
+                    valor += (c.total_credito || 0) + (c.total_contado || 0);
+                });
+            });
+
+            document.getElementById('totalRutas').textContent = rutas;
+            document.getElementById('totalClientes').textContent = clientes;
+            document.getElementById('totalFacturas').textContent = facturas;
+            document.getElementById('totalUnidades').textContent = unidades;
+            document.getElementById('totalValor').textContent = '$' + valor.toLocaleString('es-CO');
+        }
+
+        function renderizarTarjetas(historial) {
+            const grid = document.getElementById('historialGrid');
+
+            if (!historial.length) {
+                grid.innerHTML = `<div class="loading-wrap">📭 No hay registros en este período</div>`;
+                return;
+            }
+
+            grid.innerHTML = historial.map(h => {
+                const fechaObj = new Date(h.fecha_historial_llegada);
+                const fechaStr = fechaObj.toLocaleDateString('es-CO', {
+                    weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+                });
+                
+                const salida = h.historial_salida?.clientes || [];
+                const resumen = h.historial_llegada?.resumen || {};
+                
+                let tFact = 0, tUnid = 0, tVal = 0;
+                salida.forEach(c => {
+                    tFact += (c.facturas || []).length;
+                    tUnid += (c.total_caja || 0) + (c.total_bolsa || 0) + (c.total_lio || 0);
+                    tVal += (c.total_credito || 0) + (c.total_contado || 0);
+                });
+
+                return `
+                <div class="historial-card" onclick="verDetalle(${h.id})">
+                    <div class="card-header">
+                        <h3>${h.ruta_nombre}</h3>
+                        <div class="fecha">🏁 Finalizada: ${fechaStr}</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-stats">
+                            <div class="stat-item">
+                                <div class="stat-valor">${salida.length}</div>
+                                <div class="stat-label">Clientes</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-valor">${resumen.eficiencia || 0}%</div>
+                                <div class="stat-label">Eficiencia</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-valor">${tUnid}</div>
+                                <div class="stat-label">Unidades</div>
+                            </div>
+                        </div>
+                        <div class="card-valor-total">💰 $${tVal.toLocaleString('es-CO')}</div>
+                        <div class="card-entregado">Conductor: <strong>${h.conductores?.nombre || 'N/A'}</strong></div>
+                    </div>
+                    <div class="card-footer" style="padding: 10px 20px;">
+                        <div style="font-size:10px; color:#666;">
+                            ✅ ${resumen.entregados || 0} | ❌ ${resumen.con_novedad || 0}
+                        </div>
+                        <button class="btn-ver" onclick="event.stopPropagation(); verDetalle(${h.id})">👁 COMPARAR</button>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        // =================================
+        // FUNCIONES DE CONDUCTORES
+        // =================================
+        async function cargarConductores() {
+            try {
+                const { data } = await supabaseClient
+                    .from('conductores')
+                    .select('*')
+                    .order('nombre');
+
+                const select = document.getElementById('conductorFiltro');
+                if (select) {
+                    select.innerHTML = '<option value="">Todos los conductores</option>';
+                    data?.forEach(c => {
+                        const opt = document.createElement('option');
+                        opt.value = c.id;
+                        opt.textContent = c.nombre;
+                        select.appendChild(opt);
+                    });
+                }
+            } catch (e) {
+                console.error('Error cargando conductores filtro:', e);
+            }
+        }
+
+        // =================================
+        // VER DETALLE DE RUTA
+        // =================================
+        async function verDetalle(id) {
+            const cuerpo = document.getElementById('modalCuerpo');
+            cuerpo.innerHTML = `<div class="loading-wrap"><div class="spinner"></div><p>Cargando comparación de historial...</p></div>`;
+            document.getElementById('modalOverlay').style.display = 'block';
+
+            try {
+                const { data, error } = await supabaseClient
+                    .from('rutas_asignadas')
+                    .select('*, conductores(nombre)')
+                    .eq('id', id)
+                    .single();
+
+                if (error) throw error;
+
+                const salida = data.historial_salida?.clientes || [];
+                const llegada = data.historial_llegada?.clientes || [];
+                const resumen = data.historial_llegada?.resumen || {};
+
+                const fechaLlegada = new Date(data.fecha_historial_llegada).toLocaleString();
+
+                let html = `<div id="contenidoImprimible">`;
+
+                // Cabecera Comparativa
+                html += `
+                    <div style="margin-bottom:20px; border-bottom:3px solid #d32f2f; padding-bottom:10px;">
+                        <h2 style="margin:0; color:#d32f2f;">${data.ruta_nombre}</h2>
+                        <div style="display:flex; justify-content:space-between; font-size:13px; color:#666; margin-top:5px;">
+                            <span>🚚 Conductor: <strong>${data.conductores?.nombre || 'N/A'}</strong></span>
+                            <span>⏱️ Finalizada: ${fechaLlegada}</span>
+                        </div>
+                    </div>
+                `;
+
+                // Resumen de Eficiencia
+                html += `
+                    <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:10px; margin-bottom:20px;">
+                        <div style="background:#f8f9fa; padding:10px; border-radius:8px; text-align:center; border:1px solid #eee;">
+                            <div style="font-size:20px; font-weight:900;">${resumen.total_clientes || 0}</div>
+                            <div style="font-size:10px; color:#666;">CLIENTES SALIDA</div>
+                        </div>
+                        <div style="background:#f0fff4; padding:10px; border-radius:8px; text-align:center; border:1px solid #c6f6d5;">
+                            <div style="font-size:20px; font-weight:900; color:#28a745;">${resumen.entregados || 0}</div>
+                            <div style="font-size:10px; color:#2f855a;">ENTREGADOS</div>
+                        </div>
+                        <div style="background:#fff5f5; padding:10px; border-radius:8px; text-align:center; border:1px solid #feb2b2;">
+                            <div style="font-size:20px; font-weight:900; color:#dc3545;">${resumen.con_novedad || 0}</div>
+                            <div style="font-size:10px; color:#c53030;">NOVEDADES</div>
+                        </div>
+                        <div style="background:#fff9db; padding:10px; border-radius:8px; text-align:center; border:1px solid #ffec99;">
+                            <div style="font-size:20px; font-weight:900; color:#e67e22;">${resumen.eficiencia || 0}%</div>
+                            <div style="font-size:10px; color:#d63384;">EFICIENCIA</div>
+                        </div>
+                    </div>
+                `;
+
+                // Tabla Comparativa
+                html += `
+                    <div class="tabla-clientes">
+                        <table style="width:100%; border-collapse:collapse; font-size:11px;">
+                            <thead>
+                                <tr style="background:#222; color:white;">
+                                    <th style="padding:10px; width:80px;">ESTADO</th>
+                                    <th style="text-align:left; padding-left:15px;">CLIENTE</th>
+                                    <th>FACTURAS</th>
+                                    <th>CAJA</th>
+                                    <th>BOLSA</th>
+                                    <th>ESTOPA</th>
+                                    <th>LIO</th>
+                                    <th>MANG</th>
+                                    <th>TUBO</th>
+                                    <th>BUGGY</th>
+                                    <th>OTRO</th>
+                                    <th style="background:#d32f2f; color:white; font-weight:900;">TOTAL</th>
+                                    <th style="padding:10px 5px; text-align:left; min-width:250px;">DETALLE</th>
+                                    <th>NOVEDAD / OBSRV</th>
+                                    <th>RECIBE</th>
+                                    <th>PRUEBA</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                `;
+
+                llegada.forEach((c, idx) => {
+                    const colorEstado = c.estado_final === 'ENTREGADO' ? '#28a745' : '#dc3545';
+                    const totalP = (c.total_caja || 0) + (c.total_bolsa || 0) + (c.total_estopa || 0) + (c.total_lio || 0) + (c.total_mang || 0) + (c.total_tubo || 0) + (c.total_buggy || 0) + (c.total_otro || 0);
+                    
+                    html += `
+                        <tr style="border-bottom:1px solid #eee; background:${idx % 2 === 0 ? '#fff' : '#fafafa'}">
+                            <td style="padding:8px; text-align:center;">
+                                <span style="background:${colorEstado}; color:white; padding:3px 8px; border-radius:10px; font-weight:800; font-size:9px;">${c.estado_final}</span>
+                            </td>
+                            <td style="font-weight:700; color:#2c3e50; text-align:left; padding-left:15px;">${c.nombre}</td>
+                            <td style="font-size:10px;">${(c.facturas || []).join(', ')}</td>
+                            
+                            <!-- Desglose de ítems -->
+                            <td style="text-align:center; color:#d32f2f; font-weight:700;">${c.total_caja || 0}</td>
+                            <td style="text-align:center; color:#d32f2f; font-weight:700;">${c.total_bolsa || 0}</td>
+                            <td style="text-align:center; color:#d32f2f; font-weight:700;">${c.total_estopa || 0}</td>
+                            <td style="text-align:center; color:#d32f2f; font-weight:700;">${c.total_lio || 0}</td>
+                            <td style="text-align:center; color:#d32f2f; font-weight:700;">${c.total_mang || 0}</td>
+                            <td style="text-align:center; color:#d32f2f; font-weight:700;">${c.total_tubo || 0}</td>
+                            <td style="text-align:center; color:#d32f2f; font-weight:700;">${c.total_buggy || 0}</td>
+                            <td style="text-align:center; color:#d32f2f; font-weight:700;">${c.total_otro || 0}</td>
+                            
+                            <td style="text-align:center; font-weight:900; background:#fff5f5;">${totalP}</td>
+                            
+                            <td style="text-align:left; min-width:250px; vertical-align: top; padding: 10px;">
+                                ${(function() {
+                                    if (!c.detalles || c.detalles.length === 0) return '<div style="color:#999; text-align:center;">Sin detalle</div>';
+                                    
+                                    let todosLosItems = [];
+                                    c.detalles.forEach(detalle => {
+                                        if (detalle) {
+                                            const items = detalle.split(',').map(i => i.trim()).filter(i => i);
+                                            todosLosItems.push(...items);
+                                        }
+                                    });
+
+                                    function normalizarDescripcion(desc) {
+                                        return desc.toUpperCase().replace(/\s+/g, ' ').replace(/\b(DE|LA|EL|LOS|LAS|DEL)\b/g, '')
+                                                   .replace(/S\b/g, '').replace(/\s+/g, ' ').replace(/[^\w\s]/g, '').trim();
+                                    }
+
+                                    const mapaAgrupado = new Map();
+                                    todosLosItems.forEach(item => {
+                                        const match = item.match(/^(\d+)\s+(.+)$/);
+                                        if (match) {
+                                            const cantidad = parseInt(match[1], 10);
+                                            const descOriginal = match[2].trim();
+                                            const descNorm = normalizarDescripcion(descOriginal);
+                                            if (mapaAgrupado.has(descNorm)) {
+                                                mapaAgrupado.get(descNorm).cantidad += cantidad;
+                                            } else {
+                                                mapaAgrupado.set(descNorm, { cantidad, descripcion: descOriginal });
+                                            }
+                                        }
+                                    });
+
+                                    if (mapaAgrupado.size === 0) return '<div style="color:#999; text-align:center;">Sin detalle</div>';
+
+                                    let htmlList = '<div style="text-align:left; max-height:100px; overflow-y:auto; padding:2px;">';
+                                    const itemsFinales = Array.from(mapaAgrupado.entries())
+                                        .map(([key, valor]) => `${valor.cantidad} ${valor.descripcion}`)
+                                        .sort((a, b) => a.localeCompare(b));
+
+                                    itemsFinales.forEach(item => {
+                                        htmlList += `<div style="padding:3px 0; font-size:11px; border-bottom:1px dashed #eee; font-weight:500;">+ ${item}</div>`;
+                                    });
+                                    htmlList += '</div>';
+                                    return htmlList;
+                                })()}
+                            </td>
+                            
+                            
+                            <td style="font-size:10px; color:#555;">
+                                ${c.estado_final === 'NO ENTREGADO' ? `<strong style="color:#d32f2f;">NOVEDAD:</strong> ${c.novedad}` : 
+                                  (c.novedad === 'Sin novedad' ? '✓ OK' : c.novedad)}
+                            </td>
+                            <td style="font-weight:600;">${c.recibe || '—'}</td>
+                            <td style="text-align:center;">
+                                ${c.firma ? `<img src="${c.firma}" style="height:35px; border:1px solid #ddd; background:white; cursor:pointer;" onclick="window.open(this.src)">` : '—'}
+                            </td>
+                        </tr>
+                    `;
+                });
+
+                html += `</tbody></table></div></div>`;
+                cuerpo.innerHTML = html;
+
+            } catch (e) {
+                console.error('Error verDetalle:', e);
+                cuerpo.innerHTML = `<div class="loading-wrap" style="color:#d32f2f;">❌ Error: ${e.message}</div>`;
+            }
+        }
+
+        // =================================
+        // IMPRIMIR
+        // =================================
+        function imprimirDetalle() {
+            const contenido = document.getElementById('contenidoImprimible');
+            if (!contenido) return;
+            const w = window.open('', '_blank');
+            w.document.write(`
+                <!DOCTYPE html><html><head>
+                <title>Historial Mauro SAS</title>
+                <style>
+                    * { margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif; }
+                    body { padding:15px;font-size:11px; }
+                    h2 { color:#d32f2f;margin-bottom:8px; }
+                    table { width:100%;border-collapse:collapse;margin-top:10px; }
+                    th { background:#d32f2f!important;color:white!important;padding:7px 4px;font-size:10px;
+                         -webkit-print-color-adjust:exact;print-color-adjust:exact; }
+                    td { padding:5px 4px;border-bottom:1px solid #eee;vertical-align:middle; }
+                    tr:nth-child(even) td { background:#f9f9f9!important;
+                         -webkit-print-color-adjust:exact;print-color-adjust:exact; }
+                    .resumen-modal th { background:#ffc107!important;color:#222!important; }
+                    .resumen-modal td { font-size:16px;font-weight:700;color:#d32f2f; }
+                    @page { size:landscape;margin:10mm; }
+                </style></head>
+                <body>${contenido.innerHTML}</body></html>
+            `);
+            w.document.close();
+            w.focus();
+            setTimeout(() => w.print(), 600);
+        }
+
+        // =================================
+        // RENDERIZAR PAGINACIÓN
+        // =================================
+        function renderizarPaginacion() {
+            const pagContainer = document.getElementById('paginacionContainer');
+            if (totalRegistros <= registrosPorPagina) {
+                pagContainer.innerHTML = '';
+                return;
+            }
+
+            const totalPaginas = Math.ceil(totalRegistros / registrosPorPagina);
+            let html = '';
+
+            // Info de registros
+            const desde = (paginaActual - 1) * registrosPorPagina + 1;
+            const hasta = Math.min(paginaActual * registrosPorPagina, totalRegistros);
+            html += `<div class="pag-info">Mostrando ${desde}-${hasta} de ${totalRegistros} registros</div>`;
+
+            // Botón Anterior
+            html += `<button class="btn-pag" onclick="cambiarPagina(${paginaActual - 1})" ${paginaActual === 1 ? 'disabled' : ''}>Anterior</button>`;
+
+            // Números de página (máximo 5)
+            let start = Math.max(1, paginaActual - 2);
+            let end = Math.min(totalPaginas, start + 4);
+            if (end - start < 4) start = Math.max(1, end - 4);
+
+            for (let i = start; i <= end; i++) {
+                html += `<button class="btn-pag ${i === paginaActual ? 'activo' : ''}" onclick="cambiarPagina(${i})">${i}</button>`;
+            }
+
+            // Botón Siguiente
+            html += `<button class="btn-pag" onclick="cambiarPagina(${paginaActual + 1})" ${paginaActual === totalPaginas ? 'disabled' : ''}>Siguiente</button>`;
+
+            pagContainer.innerHTML = html;
+        }
+
+        function cambiarPagina(n) {
+            paginaActual = n;
+            cargarHistorial();
+            window.scrollTo({ top: 300, behavior: 'smooth' });
+        }
+
+        // =================================
+        // LIMPIAR FILTROS
+        // =================================
+        function limpiarFiltros() {
+            document.getElementById('rutaFiltro').value = '';
+            irMesActual();
+        }
+
+        // =================================
+        // MODAL
+        // =================================
+        function cerrarModal() {
+            document.getElementById('modalOverlay').style.display = 'none';
+            document.getElementById('modalCuerpo').innerHTML = '';
+        }
+
+        function cerrarModalClick(e) {
+            if (e.target === document.getElementById('modalOverlay')) cerrarModal();
+        }
+
+        window.addEventListener('keydown', e => {
+            if (e.key === 'Escape') cerrarModal();
+        });
+    </script>
+
+</body>
+
+</html>

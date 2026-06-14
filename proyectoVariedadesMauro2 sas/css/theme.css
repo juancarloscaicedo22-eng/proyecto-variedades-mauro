@@ -1,0 +1,104 @@
+:root {
+    --primary: #0a2342;
+    /* Azul Marino Profundo (Base) */
+    --primary-light: #1a3a6c;
+    --accent: #c8a96e;
+    /* Dorado/Ámbar Premium (Detalles) */
+    --accent-light: #e8c98e;
+    --danger: #d32f2f;
+    /* Rojo sutil */
+    --success: #27ae60;
+    /* Verde Bosque */
+    --bg-light: #f4f7fa;
+    /* Fondo suave */
+    --white: #ffffff;
+    --shadow: 0 4px 20px rgba(10, 35, 66, 0.08);
+    --radius: 16px;
+    --font-main: 'Outfit', sans-serif;
+}
+
+/* Reseteo y Base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-light);
+    font-family: var(--font-main);
+    color: var(--primary);
+    line-height: 1.6;
+}
+
+/* Contenedor Principal Estilo Card */
+.glass-panel {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    border-radius: var(--radius);
+    padding: 25px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    margin-bottom: 25px;
+}
+
+/* Botones Premium */
+.btn-premium {
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-main);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: white;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 15px rgba(10, 35, 66, 0.2);
+}
+
+.btn-accent {
+    background: linear-gradient(135deg, var(--accent), var(--accent-light));
+    color: var(--primary);
+}
+
+.btn-accent:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 15px rgba(200, 169, 110, 0.3);
+}
+
+.btn-success {
+    background: linear-gradient(135deg, var(--success), #2ecc71);
+    color: white;
+}
+
+.btn-success:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 15px rgba(39, 174, 96, 0.3);
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, var(--danger), #e74c3c);
+    color: white;
+}
+
+.btn-danger:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 15px rgba(211, 47, 47, 0.3);
+}
+
+a.btn-premium {
+    text-decoration: none;
+    font-size: 13px;
+    padding: 8px 16px;
+    border-radius: 10px;
+}

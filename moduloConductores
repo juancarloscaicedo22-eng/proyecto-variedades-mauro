@@ -1,0 +1,30 @@
+# Tareas: Gestión de Conductores y Entregas - MAURO SAS
+
+## 🗄️ Fase 1: Base de Datos y Estructura
+- [ ] Ejecutar script SQL [sistema_entregas.sql](file:///C:/Users/torre/.gemini/antigravity/brain/e75802d0-b3ff-4ed6-8edb-c18c9d9d2800/sistema_entregas.sql) en Supabase
+- [ ] Asegurar que el rol 'conductor' esté habilitado en la lógica de permisos
+
+## 👑 Fase 2: Módulo Administrativo (Master)
+- [ ] Cargar lista de conductores activos en la vista de ruta
+- [ ] Implementar interfaz de selección de conductor tras marcar clientes
+- [ ] Desarrollar lógica `asignarRuta()` para guardar en `rutas_asignadas`
+- [ ] Confirmación visual de ruta asignada exitosamente
+
+## 🚛 Fase 3: Módulo del Conductor (conductor.html)
+- [ ] Crear estructura base de `conductor.html` (Responsive / Mobile-first)
+- [ ] Implementar autenticación y protección de ruta para conductores
+- [ ] Desarrollar visualización de rutas asignadas (Tarjetas de progreso)
+- [ ] Crear vista detalle de pedidos por cliente seleccionada
+- [ ] Integrar `Signature Pad` para captura de firma digital
+- [ ] Implementar gestión de estados de entrega (Entregado / Novedad)
+- [ ] Desarrollar lógica de "Completar Ruta" (Traspaso al historial)
+
+## 📊 Fase 4: Historial e Integración
+- [ ] Modificar [login.html](file:///c:/Users/torre/OneDrive/Escritorio/proyectoVariedadesMauro%20sas/login.html) para redirección inteligente por rol
+- [ ] Actualizar [historial.html](file:///c:/Users/torre/OneDrive/Escritorio/proyectoVariedadesMauro%20sas/historial.html) para visualizar evidencias (Firma y Novedad)
+- [ ] Añadir filtro por conductor en el historial global
+
+## ✅ Fase 5: Verificación
+- [ ] Prueba de flujo completo de asignación a entrega
+- [ ] Pruebas de responsividad en móviles
+- [ ] Validación de consistencia de datos post-entrega

@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAURO SAS - Sistema de Empaque</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+        }
+        
+        .top-bar {
+            background-color: #222;
+            color: white;
+            padding: 8px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            border-bottom: 3px solid #d32f2f;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .contact-info, .hours-info {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .main-header {
+            background-color: white;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .logo {
+            background: linear-gradient(135deg, #d32f2f 0%, #b71c1c 100%);
+            color: white;
+            font-size: 28px;
+            font-weight: 800;
+            padding: 10px 20px;
+            border-radius: 8px 0 0 8px;
+            letter-spacing: 2px;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+        }
+        
+        .logo span {
+            font-size: 14px;
+            font-weight: 400;
+            display: block;
+            line-height: 1.2;
+        }
+        
+        .logo-sub {
+            background-color: #ffc107;
+            color: #222;
+            padding: 10px 15px;
+            border-radius: 0 8px 8px 0;
+            font-weight: 600;
+            font-size: 14px;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+        }
+        
+        .slogan {
+            margin-left: 20px;
+            border-left: 2px solid #ddd;
+            padding-left: 20px;
+        }
+        
+        .slogan h2 {
+            color: #d32f2f;
+            font-size: 18px;
+            font-weight: 700;
+        }
+        
+        .slogan p {
+            color: #666;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .user-name {
+            font-weight: 600;
+            color: #d32f2f;
+        }
+        
+        .btn-logout {
+            background: #d32f2f;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        
+        .system-container {
+            background-color: white;
+            margin: 30px 40px 40px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            padding: 30px;
+        }
+        
+        .section-title {
+            margin: 30px 40px 20px;
+        }
+        
+        .section-title h2 {
+            color: #222;
+            font-size: 24px;
+            font-weight: 700;
+            border-left: 5px solid #d32f2f;
+            padding-left: 15px;
+        }
+        
+        .ruta-info {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            border: 1px solid #eee;
+        }
+        
+        .ruta-info-item {
+            flex: 1;
+            min-width: 150px;
+        }
+        
+        .ruta-info-item label {
+            font-weight: 600;
+            color: #d32f2f;
+            display: block;
+            margin-bottom: 5px;
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+        
+        .ruta-info-item select,
+        .ruta-info-item input {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #ffc107 0%, #ffb300 100%);
+            color: #222;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .stat-number {
+            font-size: 32px;
+            font-weight: 800;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #333;
+            font-size: 13px;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #ffc107;
+            box-shadow: 0 0 0 3px rgba(255, 193, 7, 0.2);
+            outline: none;
+        }
+        
+        .moneda-input {
+            position: relative;
+        }
+        
+        .moneda-input input {
+            padding-left: 30px;
+        }
+        
+        .moneda-prefijo {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #d32f2f;
+            font-weight: 700;
+        }
+        
+        .unidades-empaque {
+            background-color: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border: 1px solid #eee;
+        }
+        
+        .unidades-titulo {
+            font-weight: 700;
+            color: #d32f2f;
+            margin-bottom: 20px;
+            font-size: 18px;
+            text-transform: uppercase;
+        }
+        
+        .unidades-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
+        }
+        
+        .unidad-item {
+            text-align: center;
+        }
+        
+        .unidad-item label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #555;
+            font-size: 13px;
+        }
+        
+        .unidad-item input {
+            width: 100%;
+            padding: 10px;
+            text-align: center;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        
+        .unidad-item input:focus {
+            border-color: #ffc107;
+            box-shadow: 0 0 0 3px rgba(255, 193, 7, 0.2);
+        }
+        
+        .unidad-item input[type=number]::-webkit-inner-spin-button,
+        .unidad-item input[type=number]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        
+        .unidad-item input[type=number] {
+            -moz-appearance: textfield;
+            appearance: textfield;
+        }
+        
+        .detalle-empaque-container {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #eee;
+        }
+        
+        .detalle-label {
+            font-weight: 700;
+            color: #d32f2f;
+            margin-bottom: 15px;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .detalle-label span {
+            background-color: #ffc107;
+            color: #222;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+        
+        .detalle-input-area {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .detalle-input-area textarea {
+            flex: 2;
+            min-width: 250px;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .detalle-input-area textarea:focus {
+            border-color: #ffc107;
+            box-shadow: 0 0 0 3px rgba(255, 193, 7, 0.2);
+            outline: none;
+        }
+        
+        .detalle-preview {
+            flex: 1;
+            min-width: 200px;
+            background-color: white;
+            border: 2px solid #eee;
+            border-radius: 8px;
+            padding: 12px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        
+        .detalle-preview h4 {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 5px;
+        }
+        
+        .detalle-items {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .detalle-items li {
+            padding: 4px 0;
+            font-size: 13px;
+            border-bottom: 1px dashed #f0f0f0;
+        }
+        
+        .detalle-items li::before {
+            content: "•";
+            color: #d32f2f;
+            font-weight: bold;
+            display: inline-block;
+            width: 15px;
+        }
+        
+        .detalle-empty {
+            color: #999;
+            font-style: italic;
+            padding: 10px;
+            text-align: center;
+            font-size: 12px;
+        }
+        
+        .sugerencias-container {
+            position: relative;
+        }
+        
+        .sugerencias-lista {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 0 0 8px 8px;
+            max-height: 200px;
+            overflow-y: auto;
+            z-index: 1000;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            display: none;
+        }
+        
+        .sugerencias-lista div {
+            padding: 10px 15px;
+            cursor: pointer;
+            border-bottom: 1px solid #eee;
+            transition: background 0.2s;
+        }
+        
+        .sugerencias-lista div:hover {
+            background-color: #ffc107;
+            color: #222;
+        }
+        
+        .sugerencias-lista div:last-child {
+            border-bottom: none;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 15px;
+            justify-content: flex-end;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 14px 30px;
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 14px;
+            text-transform: uppercase;
+            transition: all 0.3s;
+            min-width: 140px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .btn:active {
+            transform: translateY(-1px);
+        }
+        
+        .btn-primary {
+            background: #d32f2f;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #b71c1c;
+        }
+        
+        .btn-secondary {
+            background: #ffc107;
+            color: #222;
+        }
+        
+        .btn-secondary:hover {
+            background: #ffb300;
+        }
+        
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background: #218838;
+        }
+        
+        .btn-excel {
+            background: #1e7e34;
+            color: white;
+        }
+        
+        .btn-excel:hover {
+            background: #0f6324;
+        }
+        
+        .btn-print {
+            background: #6c757d;
+            color: white;
+        }
+        
+        .btn-print:hover {
+            background: #5a6268;
+        }
+        
+        .tabla-rutero {
+            margin-top: 30px;
+            overflow-x: auto;
+            border-radius: 10px;
+        }
+        
+        .tabla-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .tabla-header h3 {
+            color: #d32f2f;
+            font-size: 20px;
+            border-left: 5px solid #ffc107;
+            padding-left: 15px;
+        }
+        
+        .tabla-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        th {
+            background-color: #d32f2f;
+            color: white;
+            padding: 12px 8px;
+            text-align: left;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 12px;
+        }
+        
+        td {
+            padding: 10px 8px;
+            border-bottom: 1px solid #eee;
+            vertical-align: top;
+        }
+        
+        tr:last-child td {
+            border-bottom: none;
+        }
+        
+        tr:hover {
+            background-color: #fff9e6;
+        }
+        
+        .detalle-celda {
+            max-width: 200px;
+        }
+        
+        .detalle-lista {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .detalle-lista li {
+            padding: 2px 0;
+            font-size: 11px;
+            border-bottom: 1px dotted #f0f0f0;
+        }
+        
+        .detalle-lista li::before {
+            content: "•";
+            color: #d32f2f;
+            font-weight: bold;
+            display: inline-block;
+            width: 12px;
+        }
+        
+        .success-message,
+        .warning-message,
+        .error-message {
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+            border-left: 5px solid;
+            animation: slideIn 0.3s;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateY(-10px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .success-message {
+            background-color: #d4edda;
+            color: #155724;
+            border-left-color: #28a745;
+        }
+        
+        .warning-message {
+            background-color: #fff3cd;
+            color: #856404;
+            border-left-color: #ffc107;
+        }
+        
+        .error-message {
+            background-color: #f8d7da;
+            color: #721c24;
+            border-left-color: #d32f2f;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            animation: fadeIn 0.3s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .modal-content {
+            background-color: white;
+            margin: 10% auto;
+            padding: 30px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.3);
+            border-top: 5px solid #d32f2f;
+            animation: slideDown 0.3s;
+        }
+        
+        @keyframes slideDown {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .modal-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: flex-end;
+            margin-top: 25px;
+        }
+        
+        .char-counter {
+            font-size: 11px;
+            color: #666;
+            text-align: right;
+            margin-top: 3px;
+        }
+        
+        .char-counter.limit-reached {
+            color: #d32f2f;
+            font-weight: bold;
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            border: 3px solid rgba(211, 47, 47, 0.3);
+            border-radius: 50%;
+            border-top-color: #d32f2f;
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .print-only {
+            display: none;
+        }
+        
+        @media print {
+            .no-print {
+                display: none;
+            }
+            .print-only {
+                display: block;
+            }
+            body {
+                background: white;
+            }
+            .system-container {
+                margin: 0;
+                box-shadow: none;
+            }
+            table {
+                box-shadow: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .top-bar, .main-header {
+                padding: 10px 20px;
+            }
+            
+            .contact-info, .hours-info {
+                gap: 15px;
+                font-size: 11px;
+            }
+            
+            .system-container {
+                margin: 10px 20px;
+                padding: 15px;
+            }
+            
+            .button-group {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+            
+            .tabla-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .tabla-actions {
+                width: 100%;
+                flex-wrap: wrap;
+            }
+            
+            .tabla-actions .btn {
+                flex: 1;
+                min-width: auto;
+                padding: 10px;
+                font-size: 12px;
+            }
+            
+            .detalle-input-area {
+                flex-direction: column;
+            }
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #ffc107 0%, #ffb300 100%);
+            color: #222;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .stat-number {
+            font-size: 32px;
+            font-weight: 800;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .info-box {
+            background-color: #e8f4fd;
+            border-left: 5px solid #2196f3;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+        
+        .info-box strong {
+            color: #d32f2f;
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="auth.js"></script>
+</head>
+<body>
+    <!-- TOP BAR -->
+    <div class="top-bar no-print">
+        <div class="contact-info">
+            <span>📍 Carrera 8 # 18 - 45</span>
+            <span>📞 314 219 2063</span>
+        </div>
+        <div class="hours-info">
+            <span>🕒 Lun - Vie: 8:00 am - 6:00 pm</span>
+            <span>🕒 Sáb: 8:00 am - 3:00 pm</span>
+        </div>
+    </div>
+    
+    <!-- HEADER PRINCIPAL -->
+    <div class="main-header no-print">
+        <div class="logo-container">
+            <div class="logo">
+                MAURO
+                <span>DESDE HACE MÁS DE 35 AÑOS</span>
+            </div>
+            <div class="logo-sub">
+                SU MEJOR ALIADO
+            </div>
+            <div class="slogan">
+                <h2>MAYORISTA</h2>
+                <p>FERRETERIA Y VARIEDADES</p>
+            </div>
+        </div>
+        <div class="user-info">
+            <span class="user-name" id="userNameDisplay"></span>
+            <button class="btn-logout" onclick="cerrarSesion()">SALIR</button>
+        </div>
+    </div>
+    
+    <!-- TÍTULO -->
+    <div class="section-title no-print">
+        <h2>SISTEMA DE GESTIÓN DE EMPAQUE Y RUTAS</h2>
+    </div>
+    
+    <!-- INFO BOX - ORDEN DE ENTREGA -->
+    <div class="system-container no-print">
+        <div class="info-box">
+            <strong>📋 ORDEN DE ENTREGA INTELIGENTE:</strong> Los clientes sin pedidos hoy NO se muestran en la tabla. Los números de orden se reasignan automáticamente manteniendo la secuencia original.
+        </div>
+    </div>
+    
+    <!-- CONTENEDOR PRINCIPAL -->
+    <div class="system-container">
+        <!-- MENSAJES -->
+        <div id="successMessage" class="success-message no-print">✅ Pedido registrado exitosamente</div>
+        <div id="warningMessage" class="warning-message no-print">⚠️ </div>
+        <div id="errorMessage" class="error-message no-print">❌ </div>
+        
+        <!-- MODAL CLIENTE NUEVO -->
+        <div id="nuevoClienteModal" class="modal no-print">
+            <div class="modal-content">
+                <h3 style="color: #d32f2f;">👤 Cliente No Encontrado</h3>
+                <p id="clienteNuevoTexto"></p>
+                <p>¿Desea agregarlo como cliente fijo?</p>
+                <div class="modal-buttons">
+                    <button class="btn btn-secondary" onclick="cerrarModal()">No</button>
+                    <button class="btn btn-primary" onclick="agregarClienteNuevo()">Sí</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ESTADÍSTICAS -->
+        <div class="stats no-print">
+            <div class="stat-card">
+                <div class="stat-number" id="totalPedidos">0</div>
+                <div class="stat-label">Pedidos Hoy</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="totalUnidades">0</div>
+                <div class="stat-label">Unidades Empacadas</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="totalRutas">15</div>
+                <div class="stat-label">Rutas Activas</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="totalClientesBase">0</div>
+                <div class="stat-label">Clientes en Base</div>
+            </div>
+        </div>
+        
+        <!-- INFO RUTA -->
+        <div class="ruta-info no-print">
+            <div class="ruta-info-item">
+                <label>📋 RUTA:</label>
+                <select id="rutaSelect" onchange="cambiarRuta()">
+                    <option value="1">JAMUNDÍ</option>
+                    <option value="2">NORTE DEL VALLE</option>
+                    <option value="3">PALMIRA</option>
+                    <option value="4">POPAYÁN CIUDAD</option>
+                    <option value="5">POPAYÁN PUEBLOS</option>
+                    <option value="6">TULUÁ</option>
+                    <option value="7">TULUÁ / BUGALAGRANDE</option>
+                    <option value="8">YUMBO</option>
+                    <option value="9">DARIÉN</option>
+                    <option value="10">DAGUA</option>
+                    <option value="11">CANDELARIA</option>
+                    <option value="12">CARTAGO</option>
+                    <option value="13">CALI</option>
+                    <option value="14">BUGA</option>
+                    <option value="15">BUENAVENTURA</option>
+                </select>
+            </div>
+            <div class="ruta-info-item">
+                <label>📅 FECHA:</label>
+                <input type="date" id="fechaInput" onchange="cargarRutero()">
+            </div>
+            <div class="ruta-info-item">
+                <label>🚛 PLACA CAMIÓN:</label>
+                <input type="text" id="placaInput" placeholder="ABC-123">
+            </div>
+        </div>
+        
+        <!-- FORMULARIO -->
+        <form id="empaqueForm" class="no-print">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>📦 N° FACTURA:</label>
+                    <input type="text" id="factura" maxlength="20" required>
+                </div>
+                <div class="form-group">
+                    <label>📍 ESTA:</label>
+                    <select id="esta">
+                        <option value="A1">A1</option><option value="A2">A2</option><option value="A3">A3</option>
+                        <option value="A4">A4</option><option value="A5">A5</option><option value="A7">A7</option>
+                        <option value="A8">A8</option><option value="A9">A9</option><option value="A10">A10</option>
+                        <option value="A11">A11</option><option value="A12">A12</option><option value="A14">A14</option>
+                        <option value="A15">A15</option><option value="A16">A16</option><option value="A18">A18</option>
+                        <option value="A20">A20</option><option value="B21">B21</option><option value="B22">B22</option>
+                        <option value="B23">B23</option><option value="B24">B24</option><option value="B25">B25</option>
+                        <option value="B26">B26</option><option value="B27">B27</option><option value="B30">B30</option>
+                        <option value="B31">B31</option><option value="B34">B34</option><option value="B35">B35</option>
+                        <option value="B38">B38</option><option value="C41">C41</option><option value="C42">C42</option>
+                        <option value="C43">C43</option><option value="C44">C44</option><option value="C45">C45</option>
+                        <option value="C46">C46</option><option value="C47">C47</option><option value="C48">C48</option>
+                        <option value="C49">C49</option><option value="C50">C50</option><option value="C51">C51</option>
+                        <option value="C52">C52</option><option value="C54">C54</option><option value="C55">C55</option>
+                        <option value="C56">C56</option><option value="C58">C58</option><option value="C59">C59</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>👤 CLIENTE:</label>
+                    <div class="sugerencias-container">
+                        <input type="text" id="cliente" maxlength="35" autocomplete="off" oninput="buscarSugerencias()">
+                        <div id="sugerenciasLista" class="sugerencias-lista"></div>
+                    </div>
+                    <div id="nombreCounter" class="char-counter">0/35</div>
+                </div>
+            </div>
+            
+            <div class="form-grid">
+                <div class="form-group moneda-input">
+                    <label>💰 CRÉDITO:</label>
+                    <span class="moneda-prefijo">$</span>
+                    <input type="text" id="credito" value="0" oninput="formatearMoneda(this)">
+                </div>
+                <div class="form-group moneda-input">
+                    <label>💵 CONTADO:</label>
+                    <span class="moneda-prefijo">$</span>
+                    <input type="text" id="contado" value="0" oninput="formatearMoneda(this)">
+                </div>
+            </div>
+            
+            <!-- UNIDADES DE EMPAQUE -->
+            <div class="unidades-empaque">
+                <div class="unidades-titulo">📦 UNIDADES DE EMPAQUE</div>
+                <div class="unidades-grid">
+                    <div class="unidad-item"><label>CAJA</label><input type="number" id="caja" value="0" min="0" max="9999" oninput="validarNumeroEntero(this)"></div>
+                    <div class="unidad-item"><label>BOLSA</label><input type="number" id="bolsa" value="0" min="0" max="9999" oninput="validarNumeroEntero(this)"></div>
+                    <div class="unidad-item"><label>ESTOPA</label><input type="number" id="estopa" value="0" min="0" max="9999" oninput="validarNumeroEntero(this)"></div>
+                    <div class="unidad-item"><label>LIO</label><input type="number" id="lio" value="0" min="0" max="9999" oninput="validarNumeroEntero(this)"></div>
+                    <div class="unidad-item"><label>MANG</label><input type="number" id="mang" value="0" min="0" max="9999" oninput="validarNumeroEntero(this)"></div>
+                    <div class="unidad-item"><label>TUBO</label><input type="number" id="tubo" value="0" min="0" max="9999" oninput="validarNumeroEntero(this)"></div>
+                    <div class="unidad-item"><label>BUGGY</label><input type="number" id="buggy" value="0" min="0" max="9999" oninput="validarNumeroEntero(this)"></div>
+                    <div class="unidad-item"><label>OTRO</label><input type="number" id="otro" value="0" min="0" max="9999" oninput="validarNumeroEntero(this)"></div>
+                </div>
+            </div>
+            
+            <!-- DETALLE DE EMPAQUE -->
+            <div class="detalle-empaque-container">
+                <div class="detalle-label">
+                    📝 DETALLE <span>Separado por comas</span>
+                </div>
+                <div class="detalle-input-area">
+                    <textarea id="detalle" placeholder="Ej: 1 MARTILLO, 2 CLAVOS, 1 SERRUCHO" maxlength="500" oninput="actualizarVistaPrevia()"></textarea>
+                    <div class="detalle-preview">
+                        <h4>Vista previa:</h4>
+                        <div id="detalleItemsContainer" class="detalle-items">
+                            <div class="detalle-empty">Escribe items separados por coma</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- BOTONES -->
+            <div class="button-group">
+                <button type="button" class="btn btn-secondary" onclick="limpiarFormulario()">🗑️ LIMPIAR</button>
+                <button type="button" class="btn btn-success" onclick="cargarRutero()">🔄 ACTUALIZAR</button>
+                <button type="submit" class="btn btn-primary">📤 ENVIAR</button>
+            </div>
+        </form>
+        
+        <!-- TABLA RUTERO -->
+        <div class="tabla-rutero">
+            <div class="tabla-header">
+                <h3>📋 RUTERO - <span id="rutaActualTitulo">JAMUNDÍ</span> - <span id="fechaActualTitulo"></span></h3>
+                <div class="tabla-actions">
+                    <button class="btn btn-excel" onclick="exportarAExcel()">📊 EXCEL</button>
+                    <button class="btn btn-print" onclick="window.print()">🖨️ IMPRIMIR</button>
+                </div>
+            </div>
+            <table id="ruteroTable">
+                <thead>
+                    <tr>
+                        <th>N°</th>
+                        <th>FACT</th>
+                        <th>ESTA</th>
+                        <th>NOMBRE</th>
+                        <th>CRÉDITO</th>
+                        <th>CONTADO</th>
+                        <th>CAJA</th>
+                        <th>BOLSA</th>
+                        <th>LIO</th>
+                        <th>MANG</th>
+                        <th>TUBO</th>
+                        <th>BUGGY</th>
+                        <th>OTRO</th>
+                        <th>TOTAL</th>
+                        <th>DETALLE</th>
+                    </tr>
+                </thead>
+                <tbody id="ruteroBody">
+                    <tr><td colspan="15" style="text-align:center;padding:30px;"><div class="loading"></div><p>Cargando...</p></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        // ===========================================
+        // VERIFICAR USUARIO (PROTECCIÓN COMPLETA)
+        // ===========================================
+        
+        // Verificar que el usuario está logueado
+        const usuario = verificarAcceso(['master', 'admin', 'empacador']);
+        if (!usuario) {
+            // Si no hay usuario, redirige a login (la función ya lo hace)
+            throw new Error('Redirigiendo a login...');
+        }
+        
+        // Si es empacador, redirigir a su página (no debería estar aquí)
+        if (usuario.rol === 'empacador') {
+            window.location.href = 'empacador.html';
+        }
+        
+        // Mostrar nombre del usuario
+        document.getElementById('userNameDisplay').innerText = usuario.nombre;
+        
+        // ===========================================
+        // CONFIGURACIÓN SUPABASE
+        // ===========================================
+        
+        const SUPABASE_URL = 'https://iqqimcykgnaclfbgykzq.supabase.co';
+        const SUPABASE_ANON_KEY = 'sb_publishable_XYcRZUIK1Ewv6bl1tgyeXg_EBmNw4V4';
+        
+        console.log('✅ Conectando a Supabase:', SUPABASE_URL);
+        const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        
+        // ===========================================
+        // VARIABLES GLOBALES
+        // ===========================================
+        
+        let clientePendiente = null;
+        let rutaActualId = 1;
+        let rutaActualNombre = "JAMUNDÍ";
+        let todosLosClientes = []; // Clientes con su orden original
+        let ordenOriginalClientes = []; // Array para mantener el orden de entrega
+        
+        // ===========================================
+        // INICIALIZACIÓN
+        // ===========================================
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            const hoy = new Date().toISOString().split('T')[0];
+            document.getElementById('fechaInput').value = hoy;
+            document.getElementById('fechaActualTitulo').innerText = hoy.split('-').reverse().join('/');
+            cargarClientesPorRuta(1);
+            cargarRutero();
+            
+            // Atajo de teclado Ctrl+Enter para enviar
+            document.addEventListener('keydown', function(e) {
+                if (e.ctrlKey && e.key === 'Enter') {
+                    document.getElementById('empaqueForm').dispatchEvent(new Event('submit'));
+                }
+            });
+        });
+        
+        async function cambiarRuta() {
+            rutaActualId = parseInt(document.getElementById('rutaSelect').value);
+            const selectEl = document.getElementById('rutaSelect');
+            rutaActualNombre = selectEl.options[selectEl.selectedIndex].text;
+            document.getElementById('rutaActualTitulo').innerText = rutaActualNombre;
+            await cargarClientesPorRuta(rutaActualId);
+            await cargarRutero();
+        }
+        
+        // ===========================================
+        // FUNCIONES SUPABASE
+        // ===========================================
+        
+        async function cargarClientesPorRuta(rutaId) {
+            try {
+                const { data, error } = await supabaseClient
+                    .from('clientes_por_ruta')
+                    .select('nombre_completo')
+                    .eq('ruta_id', rutaId)
+                    .order('nombre_completo'); // Aquí mantienes el orden original
+                
+                if (error) throw error;
+                
+                // Guardar TODOS los clientes con su orden original
+                ordenOriginalClientes = data ? data.map(c => c.nombre_completo) : [];
+                todosLosClientes = [...ordenOriginalClientes]; // Copia para búsquedas
+                
+                document.getElementById('totalClientesBase').innerText = ordenOriginalClientes.length;
+                
+            } catch (error) {
+                console.error('Error clientes:', error);
+                document.getElementById('totalClientesBase').innerText = 'Error';
+            }
+        }
+        
+        async function cargarRutero() {
+            const fecha = document.getElementById('fechaInput').value;
+            document.getElementById('fechaActualTitulo').innerText = fecha.split('-').reverse().join('/');
+            
+            try {
+                // Cargar pedidos de la fecha seleccionada
+                const { data: pedidos, error } = await supabaseClient
+                    .from('pedidos')
+                    .select('*')
+                    .eq('ruta_id', rutaActualId)
+                    .eq('fecha_pedido', fecha)
+                    .order('created_at');
+                
+                if (error) throw error;
+                
+                // Procesar pedidos para mostrar SOLO clientes con pedidos
+                // pero respetando el orden original
+                const pedidosHoy = pedidos || [];
+                
+                // Crear un mapa de pedidos por cliente para acceso rápido
+                const pedidosPorCliente = new Map();
+                pedidosHoy.forEach(p => {
+                    pedidosPorCliente.set(p.cliente_nombre, p);
+                });
+                
+                // Filtrar y ordenar según el orden original
+                const pedidosOrdenados = [];
+                
+                ordenOriginalClientes.forEach(cliente => {
+                    if (pedidosPorCliente.has(cliente)) {
+                        pedidosOrdenados.push(pedidosPorCliente.get(cliente));
+                    }
+                });
+                
+                actualizarTabla(pedidosOrdenados);
+                actualizarEstadisticas(pedidosOrdenados);
+                
+            } catch (error) {
+                console.error('Error pedidos:', error);
+                document.getElementById('ruteroBody').innerHTML = `
+                    <tr><td colspan="15" style="text-align:center;padding:30px;color:#d32f2f;">
+                        Error: No se pudo conectar a la base de datos
+                    </td></tr>`;
+            }
+        }
+        
+        function actualizarTabla(pedidos) {
+            const tbody = document.getElementById('ruteroBody');
+            
+            if (!pedidos.length) {
+                tbody.innerHTML = `<tr><td colspan="15" style="text-align:center;padding:30px;">No hay pedidos para esta ruta en la fecha seleccionada</td></tr>`;
+                return;
+            }
+            
+            tbody.innerHTML = pedidos.map((p, index) => {
+                const total = (p.caja||0)+(p.bolsa||0)+(p.estopa||0)+(p.lio||0)+(p.mang||0)+(p.tubo||0)+(p.buggy||0)+(p.otro||0);
+                const items = p.detalle_empaque ? p.detalle_empaque.split(',').map(x=>x.trim()).filter(x=>x) : [];
+                const detalleHtml = items.length ? 
+                    '<ul class="detalle-lista">'+items.map(x=>`<li>${x}</li>`).join('')+'</ul>' : '';
+                
+                return `<tr>
+                    <td><strong>${index + 1}</strong></td>
+                    <td>${p.factura}</td>
+                    <td>${p.esta||''}</td>
+                    <td>${p.cliente_nombre}</td>
+                    <td>$${p.credito?.toLocaleString('es-CO')||0}</td>
+                    <td>$${p.contado?.toLocaleString('es-CO')||0}</td>
+                    <td>${p.caja||0}</td>
+                    <td>${p.bolsa||0}</td>
+                    <td>${p.lio||0}</td>
+                    <td>${p.mang||0}</td>
+                    <td>${p.tubo||0}</td>
+                    <td>${p.buggy||0}</td>
+                    <td>${p.otro||0}</td>
+                    <td><strong>${total}</strong></td>
+                    <td class="detalle-celda">${detalleHtml}</td>
+                </tr>`;
+            }).join('');
+        }
+        
+        function actualizarEstadisticas(pedidos) {
+            document.getElementById('totalPedidos').innerText = pedidos.length;
+            let totalU = 0;
+            pedidos.forEach(p => {
+                totalU += (p.caja||0)+(p.bolsa||0)+(p.estopa||0)+(p.lio||0)+(p.mang||0)+(p.tubo||0)+(p.buggy||0)+(p.otro||0);
+            });
+            document.getElementById('totalUnidades').innerText = totalU;
+        }
+        
+        // ===========================================
+        // EXPORTAR A EXCEL
+        // ===========================================
+        
+        function exportarAExcel() {
+            const table = document.getElementById('ruteroTable');
+            const rows = table.querySelectorAll('tr');
+            const csv = [];
+            
+            // Obtener encabezados
+            const headers = [];
+            table.querySelectorAll('th').forEach(th => {
+                headers.push(th.innerText);
+            });
+            csv.push(headers.join(','));
+            
+            // Obtener datos de filas (excluyendo filas vacías)
+            const tbody = document.getElementById('ruteroBody');
+            const dataRows = tbody.querySelectorAll('tr:not([colspan])');
+            
+            dataRows.forEach(row => {
+                const rowData = [];
+                row.querySelectorAll('td').forEach(td => {
+                    // Limpiar HTML de la celda de detalle
+                    let text = td.innerText.replace(/\n/g, ' ').replace(/\s+/g, ' ').trim();
+                    // Escapar comas
+                    if (text.includes(',')) {
+                        text = `"${text}"`;
+                    }
+                    rowData.push(text);
+                });
+                csv.push(rowData.join(','));
+            });
+            
+            // Crear y descargar archivo
+            const csvContent = csv.join('\n');
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            const url = URL.createObjectURL(blob);
+            link.setAttribute('href', url);
+            link.setAttribute('download', `RUTERO_${rutaActualNombre}_${document.getElementById('fechaInput').value}.csv`);
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            mostrarWarning('✅ Archivo Excel descargado');
+        }
+        
+        // ===========================================
+        // AUTOCOMPLETADO
+        // ===========================================
+        
+        function buscarSugerencias() {
+            const input = document.getElementById('cliente');
+            const texto = input.value.toLowerCase();
+            const lista = document.getElementById('sugerenciasLista');
+            
+            actualizarContadorNombre();
+            
+            if (texto.length < 1) {
+                lista.style.display = 'none';
+                return;
+            }
+            
+            const sugerencias = todosLosClientes.filter(c => c.toLowerCase().includes(texto)).slice(0, 10);
+            
+            if (sugerencias.length) {
+                lista.innerHTML = sugerencias.map(c => `<div onclick="seleccionarCliente('${c.replace(/'/g, "\\'")}')">${c}</div>`).join('');
+                lista.style.display = 'block';
+            } else {
+                lista.style.display = 'none';
+            }
+        }
+        
+        function seleccionarCliente(cliente) {
+            document.getElementById('cliente').value = cliente;
+            document.getElementById('sugerenciasLista').style.display = 'none';
+            actualizarContadorNombre();
+        }
+        
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.sugerencias-container')) {
+                document.getElementById('sugerenciasLista').style.display = 'none';
+            }
+        });
+        
+        // ===========================================
+        // UTILIDADES
+        // ===========================================
+        
+        function actualizarContadorNombre() {
+            const input = document.getElementById('cliente');
+            document.getElementById('nombreCounter').innerText = input.value.length + '/35';
+        }
+        
+        function formatearMoneda(input) {
+            let valor = input.value.replace(/[^0-9]/g, '').slice(0, 9);
+            input.value = valor ? parseInt(valor).toLocaleString('es-CO') : '0';
+        }
+        
+        function obtenerValorMonetario(input) {
+            return parseInt(input.value.replace(/[^0-9]/g, '')) || 0;
+        }
+        
+        function validarNumeroEntero(input) {
+            let valor = input.value.replace(/[^0-9]/g, '').slice(0, 4);
+            input.value = Math.min(parseInt(valor) || 0, 9999);
+        }
+        
+        function actualizarVistaPrevia() {
+            const detalle = document.getElementById('detalle').value;
+            const container = document.getElementById('detalleItemsContainer');
+            
+            if (!detalle.trim()) {
+                container.innerHTML = '<div class="detalle-empty">Escribe items separados por coma</div>';
+                return;
+            }
+            
+            const items = detalle.split(',').map(i => i.trim()).filter(i => i);
+            container.innerHTML = items.length ? 
+                '<ul class="detalle-items">' + items.map(i => `<li>${i}</li>`).join('') + '</ul>' :
+                '<div class="detalle-empty">Escribe items separados por coma</div>';
+        }
+        
+        function limpiarFormulario() {
+            document.getElementById('factura').value = '';
+            document.getElementById('cliente').value = '';
+            document.getElementById('credito').value = '0';
+            document.getElementById('contado').value = '0';
+            document.getElementById('caja').value = '0';
+            document.getElementById('bolsa').value = '0';
+            document.getElementById('estopa').value = '0';
+            document.getElementById('lio').value = '0';
+            document.getElementById('mang').value = '0';
+            document.getElementById('tubo').value = '0';
+            document.getElementById('buggy').value = '0';
+            document.getElementById('otro').value = '0';
+            document.getElementById('detalle').value = '';
+            actualizarContadorNombre();
+            actualizarVistaPrevia();
+        }
+        
+        function mostrarWarning(msg) {
+            const w = document.getElementById('warningMessage');
+            w.innerHTML = `⚠️ ${msg}`;
+            w.style.display = 'block';
+            setTimeout(() => w.style.display = 'none', 3000);
+        }
+        
+        function mostrarSuccess(msg) {
+            const s = document.getElementById('successMessage');
+            s.innerHTML = `✅ ${msg}`;
+            s.style.display = 'block';
+            setTimeout(() => s.style.display = 'none', 3000);
+        }
+        
+        async function buscarOAgregarCliente(nombre, rutaId) {
+            try {
+                const { data } = await supabaseClient
+                    .from('clientes_por_ruta')
+                    .select('id, nombre_completo')
+                    .eq('ruta_id', rutaId)
+                    .ilike('nombre_completo', nombre.trim().toUpperCase());
+                return data?.[0] || null;
+            } catch (error) {
+                return null;
+            }
+        }
+        
+        function mostrarModalClienteNuevo(nombre) {
+            clientePendiente = nombre;
+            document.getElementById('clienteNuevoTexto').innerHTML = `Cliente: <strong>${nombre}</strong>`;
+            document.getElementById('nuevoClienteModal').style.display = 'block';
+        }
+        
+        function cerrarModal() {
+            document.getElementById('nuevoClienteModal').style.display = 'none';
+            continuarEnvioPedido(false);
+        }
+        
+        async function agregarClienteNuevo() {
+            if (!clientePendiente) return;
+            
+            try {
+                const { data, error } = await supabaseClient
+                    .from('clientes_por_ruta')
+                    .insert([{ ruta_id: rutaActualId, nombre_completo: clientePendiente.toUpperCase(), creado_automaticamente: true }])
+                    .select();
+                
+                if (error) throw error;
+                
+                await cargarClientesPorRuta(rutaActualId);
+                document.getElementById('nuevoClienteModal').style.display = 'none';
+                await continuarEnvioPedido(true, data[0]);
+                
+            } catch (error) {
+                mostrarWarning('Error al agregar cliente');
+                document.getElementById('nuevoClienteModal').style.display = 'none';
+            }
+        }
+        
+        document.getElementById('empaqueForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const factura = document.getElementById('factura').value;
+            const clienteInput = document.getElementById('cliente').value;
+            
+            if (!factura || !clienteInput) {
+                mostrarWarning('Factura y Cliente son obligatorios');
+                return;
+            }
+            
+            const clienteExistente = await buscarOAgregarCliente(clienteInput, rutaActualId);
+            
+            if (clienteExistente) {
+                await continuarEnvioPedido(true, clienteExistente);
+            } else {
+                mostrarModalClienteNuevo(clienteInput);
+            }
+        });
+        
+        async function continuarEnvioPedido(guardarCliente, clienteData = null) {
+            try {
+                const nuevoPedido = {
+                    ruta_id: rutaActualId,
+                    factura: document.getElementById('factura').value,
+                    esta: document.getElementById('esta').value,
+                    cliente_id: clienteData?.id || null,
+                    cliente_nombre: clienteData?.nombre_completo || document.getElementById('cliente').value.toUpperCase(),
+                    credito: obtenerValorMonetario(document.getElementById('credito')),
+                    contado: obtenerValorMonetario(document.getElementById('contado')),
+                    caja: parseInt(document.getElementById('caja').value) || 0,
+                    bolsa: parseInt(document.getElementById('bolsa').value) || 0,
+                    estopa: parseInt(document.getElementById('estopa').value) || 0,
+                    lio: parseInt(document.getElementById('lio').value) || 0,
+                    mang: parseInt(document.getElementById('mang').value) || 0,
+                    tubo: parseInt(document.getElementById('tubo').value) || 0,
+                    buggy: parseInt(document.getElementById('buggy').value) || 0,
+                    otro: parseInt(document.getElementById('otro').value) || 0,
+                    detalle_empaque: document.getElementById('detalle').value,
+                    fecha_pedido: document.getElementById('fechaInput').value
+                };
+                
+                const { error } = await supabaseClient.from('pedidos').insert([nuevoPedido]);
+                if (error) throw error;
+                
+                await cargarRutero();
+                mostrarSuccess('Pedido registrado exitosamente');
+                limpiarFormulario();
+                
+            } catch (error) {
+                console.error('Error al guardar:', error);
+                mostrarWarning('Error al guardar el pedido');
+            }
+        }
+    </script>
+</body>
+</html>
